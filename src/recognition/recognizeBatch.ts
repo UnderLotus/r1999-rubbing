@@ -335,6 +335,8 @@ export function classifyScreenshot(
   return { pageKind: "unknown", charFrames: [], psychubeFrames: [] };
 }
 
+let nextPendingSeq = 0;
+
 function createBrowserCropper(source: ImageBitmap | HTMLCanvasElement): (frame: Rect) => string | null {
   return (frame: Rect) => {
     try {
@@ -342,8 +344,10 @@ function createBrowserCropper(source: ImageBitmap | HTMLCanvasElement): (frame: 
       const h = source.height;
       const sx = Math.max(0, Math.floor(frame.x * w));
       const sy = Math.max(0, Math.floor(frame.y * h));
-      const sw = Math.max(1, Math.min(w - sx, Math.ceil(frame.w * w)));
-      const sh = Math.max(1, Math.min(h - sy, Math.ceil(frame.h * h)));
+      const x1 = Math.min(w, Math.ceil((frame.x + frame.w) * w));
+      const y1 = Math.min(h, Math.ceil((frame.y + frame.h) * h));
+      const sw = Math.max(1, x1 - sx);
+      const sh = Math.max(1, y1 - sy);
       const maxDim = 200;
       const scale = Math.min(1, maxDim / Math.max(sw, sh));
       const outW = Math.max(1, Math.round(sw * scale));
@@ -400,7 +404,7 @@ export function mergeRecognizedCharacter(
     portray = incoming.portray;
     confidence.portray = incoming.confidence.portray;
   }
-  if (incoming.confidence.variant > confidence.variant && incoming.variant) {
+  if (incoming.confidence.variant > confidence.variant) {
     variant = incoming.variant;
     confidence.variant = incoming.confidence.variant;
   }
@@ -415,6 +419,7 @@ export function mergeRecognizedCharacter(
   const clampedInsight = Math.min(maxInsight, insight) as InsightValue;
   const cap = LEVEL_CAPS[clampedInsight];
   const mergedReasons: string[] = [];
+  if (confidence.variant <= 0) mergedReasons.push("variant");
   if (confidence.level < 0.35) mergedReasons.push("level");
   if (confidence.insight < 0.44) mergedReasons.push("insight");
   if (confidence.portray < 0.5) mergedReasons.push("portray");
@@ -435,226 +440,284 @@ export function mergeRecognizedCharacter(
   };
 }
 
+export function mergeRecognizedPsychube(
+  existing: RecognizedPsychubeItem,
+  incoming: RecognizedPsychubeItem,
+): RecognizedPsychubeItem {
+  const mergedSources = [...existing.sourceFiles];
+  for (const file of incoming.sourceFiles) {
+    if (!mergedSources.includes(file)) mergedSources.push(file);
+  }
+  const confidence = { ...existing.confidence };
+  let amplification = existing.amplification;
+  let evidenceCropUrl = existing.evidenceCropUrl;
+  let candidates = existing.candidates;
+
+  if (
+    incoming.amplification > amplification ||
+    (incoming.amplification === amplification &&
+      incoming.confidence.amplification > confidence.amplification)
+  ) {
+    amplification = incoming.amplification;
+    confidence.amplification = incoming.confidence.amplification;
+  }
+  if (incoming.confidence.psychube > confidence.psychube && incoming.evidenceCropUrl) {
+    evidenceCropUrl = incoming.evidenceCropUrl;
+    confidence.psychube = incoming.confidence.psychube;
+    candidates = incoming.candidates;
+  }
+
+  const reviewReasons: string[] = [];
+  if (confidence.amplification <= 0) reviewReasons.push("amplification");
+
+  return {
+    psychubeId: existing.psychubeId,
+    amplification,
+    needsReview: reviewReasons.length > 0,
+    reviewReasons,
+    confidence,
+    candidates,
+    evidenceCropUrl,
+    sourceFiles: mergedSources,
+  };
+}
+
+interface BatchAccumulator {
+  charMap: Map<string, RecognizedCharacterItem>;
+  pendingCharacters: PendingCharacterCard[];
+  psyMap: Map<string, RecognizedPsychubeItem>;
+  pendingPsychubes: PendingPsychubeCard[];
+  fileSummaries: BatchRecognitionResult["fileSummaries"];
+  errors: FileError[];
+}
+
+async function processRasterIntoBatch(
+  input: RasterInput,
+  resources: RecognitionResources,
+  acc: BatchAccumulator,
+): Promise<void> {
+  const tFile = performance.now();
+  const { pageKind, charFrames, psychubeFrames } = classifyScreenshot(input.raster, resources);
+
+  if (pageKind === "characters") {
+    // Group frames by row so we can reject an entire phantom non-card row (e.g. header bar noise)
+    const rowGroups: Rect[][] = [];
+    for (const frame of charFrames) {
+      const cy = frame.y + frame.h / 2;
+      const group = rowGroups.find((g) => Math.abs((g[0]!.y + g[0]!.h / 2) - cy) < frame.h * 0.35);
+      if (group) group.push(frame);
+      else rowGroups.push([frame]);
+    }
+
+    let processedCount = 0;
+    for (let rIdx = 0; rIdx < rowGroups.length; rIdx++) {
+      const rowFrames = rowGroups[rIdx]!;
+      const rowMatches = rowFrames.map((frame) => ({
+        frame,
+        portrait: matchCharacterPortrait(input.raster, frame, resources.portraits),
+      }));
+      const rowResolvedCount = rowMatches.filter((m) => m.portrait.charId !== null).length;
+      const rowAvgScore =
+        rowMatches.reduce((sum, m) => sum + m.portrait.charConfidence, 0) / Math.max(1, rowMatches.length);
+      // Skip pure phantom/header-bar rows where zero cards matched and average portrait score is noise
+      if (rowResolvedCount === 0 && rowAvgScore < 0.50) {
+        continue;
+      }
+
+      for (let i = 0; i < rowMatches.length; i++) {
+        const { frame, portrait } = rowMatches[i]!;
+        processedCount++;
+
+        const levelRes = await recognizeCardLevel(input.raster, frame, resources.levelOcr);
+        const levelVal = isResolved(levelRes.field) ? levelRes.field.value : null;
+        const levelConf = isResolved(levelRes.field) ? levelRes.field.confidence : 0;
+
+        const charDef = portrait.charId ? charById.get(portrait.charId) : undefined;
+        const insightField = recognizeCardInsight(input.raster, frame, resources.insightMasks, {
+          levelHint: levelVal,
+          maxInsight: charDef?.maxInsight ?? 3,
+          yShiftWu: levelRes.yShiftWu,
+        });
+        const portrayField = recognizeCardPortray(input.raster, frame);
+
+        const insightVal: InsightValue = isResolved(insightField)
+          ? insightField.value
+          : insightField.candidates[0]?.value ?? (levelVal && levelVal > 50 ? 3 : 0);
+        const insightConf = isResolved(insightField) ? insightField.confidence : 0.4;
+        const portrayVal: PortrayValue = isResolved(portrayField) ? portrayField.value : 0;
+        const portrayConf = isResolved(portrayField) ? portrayField.confidence : 0.4;
+        const finalLevel = levelVal ?? 1;
+
+        const cropUrl = input.evidenceCropper?.(frame) ?? null;
+
+        if (!portrait.charId) {
+          // Skip unresolved cards from top-clipped partial rows (the adjacent scroll screenshot has them intact)
+          if (frame.y < 0.04) {
+            continue;
+          }
+          // Only surface plausible unidentified complete cards in Pending
+          if (portrait.candidates.length > 0 && portrait.charConfidence >= 0.38) {
+            acc.pendingCharacters.push({
+              tempId: `pending-char-${++nextPendingSeq}`,
+              sourceFile: input.fileName,
+              evidenceCropUrl: cropUrl,
+              candidates: portrait.candidates,
+              insight: insightVal,
+              level: finalLevel,
+              portray: portrayVal,
+              rawLevelText: levelRes.raw,
+            });
+          }
+          continue;
+        }
+
+        const reviewReasons: string[] = [];
+        if (portrait.variantStatus !== "resolved") reviewReasons.push("variant");
+        if (!isResolved(levelRes.field)) reviewReasons.push("level");
+        if (!isResolved(insightField)) reviewReasons.push("insight");
+        if (!isResolved(portrayField)) reviewReasons.push("portray");
+
+        // Enforce legality cap check
+        const maxInsight = charDef?.maxInsight ?? 3;
+        const clampedInsight = Math.min(maxInsight, insightVal) as InsightValue;
+        const cap = LEVEL_CAPS[clampedInsight];
+        if (finalLevel > cap) {
+          reviewReasons.push("level-cap");
+        }
+
+        const candidateItem: RecognizedCharacterItem = {
+          id: portrait.charId,
+          insight: clampedInsight,
+          level: Math.min(cap, Math.max(1, finalLevel)),
+          portray: portrayVal,
+          variant: portrait.variantStatus === "resolved" ? portrait.variantId : null,
+          needsReview: reviewReasons.length > 0,
+          reviewReasons,
+          confidence: {
+            character: portrait.charConfidence,
+            variant: portrait.variantStatus === "resolved" ? portrait.variantConfidence : 0,
+            insight: insightConf,
+            level: levelConf,
+            portray: portrayConf,
+          },
+          portraitCandidates: portrait.candidates,
+          evidenceCropUrl: cropUrl,
+          sourceFiles: [input.fileName],
+        };
+
+        const existing = acc.charMap.get(portrait.charId);
+        acc.charMap.set(
+          portrait.charId,
+          existing ? mergeRecognizedCharacter(existing, candidateItem) : candidateItem,
+        );
+      }
+    }
+    acc.fileSummaries.push({
+      fileName: input.fileName,
+      pageKind,
+      detectedCards: processedCount,
+      elapsedMs: Math.round(performance.now() - tFile),
+    });
+  } else if (pageKind === "psychubes") {
+    for (let i = 0; i < psychubeFrames.length; i++) {
+      const frame = psychubeFrames[i]!;
+      const idField = matchPsychubeCard(input.raster, frame, resources.psychubes);
+      const ampRes = await recognizePsychubeAmplification(input.raster, frame, resources.levelOcr);
+      const ampVal: 1 | 2 | 3 | 4 | 5 = isResolved(ampRes.field) ? ampRes.field.value : 1;
+      const ampConf = isResolved(ampRes.field) ? ampRes.field.confidence : 0;
+      const cropUrl = input.evidenceCropper?.(frame) ?? null;
+
+      if (!isResolved(idField)) {
+        acc.pendingPsychubes.push({
+          tempId: `pending-psy-${++nextPendingSeq}`,
+          sourceFile: input.fileName,
+          evidenceCropUrl: cropUrl,
+          candidates: idField.candidates,
+          amplification: ampVal,
+        });
+        continue;
+      }
+
+      const reviewReasons: string[] = [];
+      if (!isResolved(ampRes.field)) reviewReasons.push("amplification");
+
+      const candidateItem: RecognizedPsychubeItem = {
+        psychubeId: idField.value,
+        amplification: ampVal,
+        needsReview: reviewReasons.length > 0,
+        reviewReasons,
+        confidence: { psychube: idField.confidence, amplification: ampConf },
+        candidates: [{ value: idField.value, confidence: idField.confidence }],
+        evidenceCropUrl: cropUrl,
+        sourceFiles: [input.fileName],
+      };
+
+      const existing = acc.psyMap.get(idField.value);
+      acc.psyMap.set(
+        idField.value,
+        existing ? mergeRecognizedPsychube(existing, candidateItem) : candidateItem,
+      );
+    }
+    acc.fileSummaries.push({
+      fileName: input.fileName,
+      pageKind,
+      detectedCards: psychubeFrames.length,
+      elapsedMs: Math.round(performance.now() - tFile),
+    });
+  } else {
+    acc.fileSummaries.push({
+      fileName: input.fileName,
+      pageKind: "unknown",
+      detectedCards: 0,
+      elapsedMs: Math.round(performance.now() - tFile),
+    });
+  }
+}
+
 export async function recognizeRasterBatch(
   inputs: readonly RasterInput[],
   resources: RecognitionResources,
   onProgress?: (progress: RecognitionProgress) => void,
 ): Promise<BatchRecognitionResult> {
   const tBatch = performance.now();
-  const charMap = new Map<string, RecognizedCharacterItem>();
-  const pendingCharacters: PendingCharacterCard[] = [];
-  const psyMap = new Map<string, RecognizedPsychubeItem>();
-  const pendingPsychubes: PendingPsychubeCard[] = [];
-  const fileSummaries: BatchRecognitionResult["fileSummaries"] = [];
-  const errors: FileError[] = [];
+  const acc: BatchAccumulator = {
+    charMap: new Map(),
+    pendingCharacters: [],
+    psyMap: new Map(),
+    pendingPsychubes: [],
+    fileSummaries: [],
+    errors: [],
+  };
 
   for (let idx = 0; idx < inputs.length; idx++) {
     const input = inputs[idx]!;
-    const tFile = performance.now();
     onProgress?.({
       stage: "processing",
       current: idx + 1,
       total: inputs.length,
       fileName: input.fileName,
-      recognizedCharacters: charMap.size,
-      recognizedPsychubes: psyMap.size,
+      recognizedCharacters: acc.charMap.size,
+      recognizedPsychubes: acc.psyMap.size,
     });
-
-    const { pageKind, charFrames, psychubeFrames } = classifyScreenshot(input.raster, resources);
-
-    if (pageKind === "characters") {
-      // Group frames by row so we can reject an entire phantom non-card row (e.g. header bar noise)
-      const rowGroups: Rect[][] = [];
-      for (const frame of charFrames) {
-        const cy = frame.y + frame.h / 2;
-        const group = rowGroups.find((g) => Math.abs((g[0]!.y + g[0]!.h / 2) - cy) < frame.h * 0.35);
-        if (group) group.push(frame);
-        else rowGroups.push([frame]);
-      }
-
-      let processedCount = 0;
-      for (let rIdx = 0; rIdx < rowGroups.length; rIdx++) {
-        const rowFrames = rowGroups[rIdx]!;
-        const rowMatches = rowFrames.map((frame) => ({
-          frame,
-          portrait: matchCharacterPortrait(input.raster, frame, resources.portraits),
-        }));
-        const rowResolvedCount = rowMatches.filter((m) => m.portrait.charId !== null).length;
-        const rowAvgScore =
-          rowMatches.reduce((acc, m) => acc + m.portrait.charConfidence, 0) / Math.max(1, rowMatches.length);
-        // Skip pure phantom/header-bar rows where zero cards matched and average portrait score is noise
-        if (rowResolvedCount === 0 && rowAvgScore < 0.50) {
-          continue;
-        }
-
-        for (let i = 0; i < rowMatches.length; i++) {
-          const { frame, portrait } = rowMatches[i]!;
-          processedCount++;
-
-          const levelRes = await recognizeCardLevel(input.raster, frame, resources.levelOcr);
-          const levelVal = isResolved(levelRes.field) ? levelRes.field.value : null;
-          const levelConf = isResolved(levelRes.field) ? levelRes.field.confidence : 0;
-
-          const charDef = portrait.charId ? charById.get(portrait.charId) : undefined;
-          const insightField = recognizeCardInsight(input.raster, frame, resources.insightMasks, {
-            levelHint: levelVal,
-            maxInsight: charDef?.maxInsight ?? 3,
-            yShiftWu: levelRes.yShiftWu,
-          });
-          const portrayField = recognizeCardPortray(input.raster, frame);
-
-          const insightVal: InsightValue = isResolved(insightField)
-            ? insightField.value
-            : insightField.candidates[0]?.value ?? (levelVal && levelVal > 50 ? 3 : 0);
-          const insightConf = isResolved(insightField) ? insightField.confidence : 0.4;
-          const portrayVal: PortrayValue = isResolved(portrayField) ? portrayField.value : 0;
-          const portrayConf = isResolved(portrayField) ? portrayField.confidence : 0.4;
-          const finalLevel = levelVal ?? 1;
-
-          const cropUrl = input.evidenceCropper?.(frame) ?? null;
-
-          if (!portrait.charId) {
-            // Skip unresolved cards from top-clipped partial rows (the adjacent scroll screenshot has them intact)
-            if (frame.y < 0.04) {
-              continue;
-            }
-            // Only surface plausible unidentified complete cards in Pending
-            if (portrait.candidates.length > 0 && portrait.charConfidence >= 0.38) {
-              pendingCharacters.push({
-                tempId: `pending-char-${idx}-${rIdx}-${i}`,
-                sourceFile: input.fileName,
-                evidenceCropUrl: cropUrl,
-                candidates: portrait.candidates,
-                insight: insightVal,
-                level: finalLevel,
-                portray: portrayVal,
-                rawLevelText: levelRes.raw,
-              });
-            }
-            continue;
-          }
-
-          const reviewReasons: string[] = [];
-          if (portrait.variantStatus !== "resolved") reviewReasons.push("variant");
-          if (!isResolved(levelRes.field)) reviewReasons.push("level");
-          if (!isResolved(insightField)) reviewReasons.push("insight");
-          if (!isResolved(portrayField)) reviewReasons.push("portray");
-
-          // Enforce legality cap check
-          const maxInsight = charDef?.maxInsight ?? 3;
-          const clampedInsight = Math.min(maxInsight, insightVal) as InsightValue;
-          const cap = LEVEL_CAPS[clampedInsight];
-          if (finalLevel > cap) {
-            reviewReasons.push("level-cap");
-          }
-
-          const candidateItem: RecognizedCharacterItem = {
-            id: portrait.charId,
-            insight: clampedInsight,
-            level: Math.min(cap, Math.max(1, finalLevel)),
-            portray: portrayVal,
-            variant: portrait.variantId ?? charDef?.defaultVariant ?? null,
-            needsReview: reviewReasons.length > 0,
-            reviewReasons,
-            confidence: {
-              character: portrait.charConfidence,
-              variant: portrait.variantConfidence,
-              insight: insightConf,
-              level: levelConf,
-              portray: portrayConf,
-            },
-            portraitCandidates: portrait.candidates,
-            evidenceCropUrl: cropUrl,
-            sourceFiles: [input.fileName],
-          };
-
-          const existing = charMap.get(portrait.charId);
-          charMap.set(
-            portrait.charId,
-            existing ? mergeRecognizedCharacter(existing, candidateItem) : candidateItem,
-          );
-        }
-      }
-      fileSummaries.push({
-        fileName: input.fileName,
-        pageKind,
-        detectedCards: processedCount,
-        elapsedMs: Math.round(performance.now() - tFile),
-      });
-    } else if (pageKind === "psychubes") {
-      for (let i = 0; i < psychubeFrames.length; i++) {
-        const frame = psychubeFrames[i]!;
-        const idField = matchPsychubeCard(input.raster, frame, resources.psychubes);
-        const ampRes = await recognizePsychubeAmplification(input.raster, frame, resources.levelOcr);
-        const ampVal: 1 | 2 | 3 | 4 | 5 = isResolved(ampRes.field) ? ampRes.field.value : 1;
-        const ampConf = isResolved(ampRes.field) ? ampRes.field.confidence : 0;
-        const cropUrl = input.evidenceCropper?.(frame) ?? null;
-
-        if (!isResolved(idField)) {
-          pendingPsychubes.push({
-            tempId: `pending-psy-${idx}-${i}`,
-            sourceFile: input.fileName,
-            evidenceCropUrl: cropUrl,
-            candidates: idField.candidates,
-            amplification: ampVal,
-          });
-          continue;
-        }
-
-        const reviewReasons: string[] = [];
-        if (!isResolved(ampRes.field)) reviewReasons.push("amplification");
-
-        const existing = psyMap.get(idField.value);
-        if (!existing) {
-          psyMap.set(idField.value, {
-            psychubeId: idField.value,
-            amplification: ampVal,
-            needsReview: reviewReasons.length > 0,
-            reviewReasons,
-            confidence: { psychube: idField.confidence, amplification: ampConf },
-            candidates: [{ value: idField.value, confidence: idField.confidence }],
-            evidenceCropUrl: cropUrl,
-            sourceFiles: [input.fileName],
-          });
-        } else {
-          if (!existing.sourceFiles.includes(input.fileName)) {
-            existing.sourceFiles.push(input.fileName);
-          }
-          // Duplicate psychubes in inventory: keep highest amplification
-          if (ampVal > existing.amplification) {
-            existing.amplification = ampVal;
-            existing.confidence.amplification = ampConf;
-          }
-        }
-      }
-      fileSummaries.push({
-        fileName: input.fileName,
-        pageKind,
-        detectedCards: psychubeFrames.length,
-        elapsedMs: Math.round(performance.now() - tFile),
-      });
-    } else {
-      fileSummaries.push({
-        fileName: input.fileName,
-        pageKind: "unknown",
-        detectedCards: 0,
-        elapsedMs: Math.round(performance.now() - tFile),
-      });
-    }
+    await processRasterIntoBatch(input, resources, acc);
   }
 
   return {
-    characters: [...charMap.values()],
-    pendingCharacters,
-    psychubes: [...psyMap.values()],
-    pendingPsychubes,
-    fileSummaries,
-    errors,
+    characters: [...acc.charMap.values()],
+    pendingCharacters: acc.pendingCharacters,
+    psychubes: [...acc.psyMap.values()],
+    pendingPsychubes: acc.pendingPsychubes,
+    fileSummaries: acc.fileSummaries,
+    errors: acc.errors,
     totalElapsedMs: Math.round(performance.now() - tBatch),
   };
 }
 
-/** Browser entry point: decodes uploaded File[] (PNG/JPG/WebP/HEIC) and runs full recognition. */
+function yieldToMainThread(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+/** Browser entry point: decodes uploaded File[] one by one to bound peak memory and runs full recognition. */
 export async function recognizeScreenshotFiles(
   files: readonly File[],
   onProgress?: (progress: RecognitionProgress) => void,
@@ -674,48 +737,66 @@ export async function recognizeScreenshotFiles(
     loadBrowserLevelOcrSession(),
   ]);
 
+  const resources: RecognitionResources = { portraits, psychubes, insightMasks, levelOcr };
   const tBatch = performance.now();
-  const decodedInputs: RasterInput[] = [];
-  const decodeErrors: FileError[] = [];
-  const bitmapsToClose: ImageBitmap[] = [];
+  const acc: BatchAccumulator = {
+    charMap: new Map(),
+    pendingCharacters: [],
+    psyMap: new Map(),
+    pendingPsychubes: [],
+    fileSummaries: [],
+    errors: [],
+  };
 
-  try {
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i]!;
-      try {
-        const decoded = await decodeImage({ blob: file, name: file.name });
-        bitmapsToClose.push(decoded.bitmap);
-        const raster = bitmapToRaster(decoded.bitmap);
-        decodedInputs.push({
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i]!;
+    onProgress?.({
+      stage: "processing",
+      current: i + 1,
+      total: files.length,
+      fileName: file.name,
+      recognizedCharacters: acc.charMap.size,
+      recognizedPsychubes: acc.psyMap.size,
+    });
+    await yieldToMainThread();
+
+    let bitmap: ImageBitmap | null = null;
+    try {
+      const decoded = await decodeImage({ blob: file, name: file.name });
+      bitmap = decoded.bitmap;
+      const raster = bitmapToRaster(bitmap);
+      await processRasterIntoBatch(
+        {
           fileName: file.name,
           raster,
-          evidenceCropper: createBrowserCropper(decoded.bitmap),
-        });
-      } catch (err) {
-        decodeErrors.push({
-          fileName: file.name,
-          message: err instanceof Error ? err.message : "Image decode failed",
-        });
-      }
-    }
-
-    const result = await recognizeRasterBatch(
-      decodedInputs,
-      { portraits, psychubes, insightMasks, levelOcr },
-      onProgress,
-    );
-    return {
-      ...result,
-      errors: [...decodeErrors, ...result.errors],
-      totalElapsedMs: Math.round(performance.now() - tBatch),
-    };
-  } finally {
-    for (const bmp of bitmapsToClose) {
-      try {
-        bmp.close();
-      } catch {
-        // ignore
+          evidenceCropper: createBrowserCropper(bitmap),
+        },
+        resources,
+        acc,
+      );
+    } catch (err) {
+      acc.errors.push({
+        fileName: file.name,
+        message: err instanceof Error ? err.message : "Image decode failed",
+      });
+    } finally {
+      if (bitmap) {
+        try {
+          bitmap.close();
+        } catch {
+          // ignore
+        }
       }
     }
   }
+
+  return {
+    characters: [...acc.charMap.values()],
+    pendingCharacters: acc.pendingCharacters,
+    psychubes: [...acc.psyMap.values()],
+    pendingPsychubes: acc.pendingPsychubes,
+    fileSummaries: acc.fileSummaries,
+    errors: acc.errors,
+    totalElapsedMs: Math.round(performance.now() - tBatch),
+  };
 }

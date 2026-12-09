@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { randomUUID } from "node:crypto";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { withPipelineLock } from "./sync-lock";
@@ -12,7 +13,8 @@ await withPipelineLock(async () => {
   // run generated, so a failed persistence write cannot leak a stale diff
   // from an earlier run into the final reminder.
   const diffFile = path.join(
-    "/tmp/r1999-box-rubbing-sync",
+    tmpdir(),
+    "r1999-box-rubbing-sync",
     `skin-mapping-diff-${randomUUID()}.json`,
   );
   // Per-run UTTU candidate, beside the committed snapshot so promotion is an

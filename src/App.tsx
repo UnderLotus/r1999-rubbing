@@ -23,6 +23,7 @@ import {
 } from "./recognition/languages";
 import {
   mergeRecognizedCharacter,
+  mergeRecognizedPsychube,
   recognizeScreenshotFiles,
   type BatchRecognitionResult,
   type PendingCharacterCard,
@@ -43,6 +44,7 @@ import {
   isVariantVisible,
   resolveVisibleVariant,
 } from "./utils/catalogHelpers";
+import { useModalDialog } from "./utils/useModalDialog";
 
 const SITE_URL = "https://underlotus.github.io";
 const KOFI_URL = "https://ko-fi.com/H2Y624M8O8";
@@ -53,6 +55,8 @@ const ACCEPTED_IMAGE_TYPES =
 const LANG_STORAGE_KEY = "r1999-box-rubbing:lang";
 const FUTURE_STORAGE_KEY = "r1999-box-rubbing:futureSight";
 const SUPPORTED_LANGS = new Set<string>(SCREENSHOT_LANGUAGES.map((l) => l.code));
+
+let nextStagedSeq = 0;
 
 function detectInitialLanguage(): ScreenshotLanguage {
   try {
@@ -79,11 +83,6 @@ interface StagedFile {
   file: File;
   previewUrl: string;
   thumbFailed?: boolean;
-}
-
-function getFileExtLabel(name: string): string {
-  const m = name.match(/\.([a-z0-9]+)$/i);
-  return (m?.[1] ?? "IMG").toUpperCase().slice(0, 4);
 }
 
 export default function App(): React.JSX.Element {
@@ -118,8 +117,14 @@ export default function App(): React.JSX.Element {
   );
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const futureDialogRef = useRef<HTMLDivElement | null>(null);
   const stagedRef = useRef<StagedFile[]>([]);
   stagedRef.current = staged;
+  const copyTimerRef = useRef<number | null>(null);
+  const futureNoticeTimerRef = useRef<number | null>(null);
+
+  const closeFutureConfirm = useCallback(() => setShowFutureConfirm(false), []);
+  useModalDialog(futureDialogRef, showFutureConfirm, closeFutureConfirm);
 
   // Keep <html lang>, <title>, and localStorage aligned with selected UI language
   useEffect(() => {
@@ -141,17 +146,10 @@ export default function App(): React.JSX.Element {
   }, [showFutureSight]);
 
   useEffect(() => {
-    if (!showFutureConfirm) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowFutureConfirm(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showFutureConfirm]);
-
-  useEffect(() => {
     return () => {
       for (const s of stagedRef.current) URL.revokeObjectURL(s.previewUrl);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (futureNoticeTimerRef.current !== null) window.clearTimeout(futureNoticeTimerRef.current);
     };
   }, []);
 
@@ -161,8 +159,8 @@ export default function App(): React.JSX.Element {
       (f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|heic|heif)$/i.test(f.name),
     );
     if (incoming.length === 0) return;
-    const next: StagedFile[] = incoming.map((file, i) => ({
-      id: `${Date.now()}-${i}-${file.name}`,
+    const next: StagedFile[] = incoming.map((file) => ({
+      id: `staged-${++nextStagedSeq}`,
       file,
       previewUrl: URL.createObjectURL(file),
     }));
@@ -170,19 +168,31 @@ export default function App(): React.JSX.Element {
     setFatalError(null);
   }, []);
 
-  // Support Ctrl+V / Cmd+V screenshot paste and page-wide drag-and-drop anywhere in the window
+  const blockWindowUpload =
+    processing || editingChar !== undefined || editingPsy !== undefined || showFutureConfirm;
+
+  // Keep file drag interception mounted even while uploads are blocked so drops never navigate away
   useEffect(() => {
+    if (blockWindowUpload) {
+      setIsDragging(false);
+    }
     let dragDepth = 0;
 
     function onPaste(event: ClipboardEvent): void {
-      if (editingChar !== undefined || editingPsy !== undefined) return;
+      if (blockWindowUpload) return;
       const items = event.clipboardData?.items;
       if (!items) return;
       const files: File[] = [];
       for (const item of items) {
-        if (item.kind === "file" && item.type.startsWith("image/")) {
+        if (item.kind === "file") {
           const file = item.getAsFile();
-          if (file) files.push(file);
+          if (
+            file &&
+            (file.type.startsWith("image/") ||
+              /\.(png|jpe?g|webp|heic|heif)$/i.test(file.name))
+          ) {
+            files.push(file);
+          }
         }
       }
       if (files.length > 0) {
@@ -198,6 +208,7 @@ export default function App(): React.JSX.Element {
     function onDragEnter(event: DragEvent): void {
       if (!hasFiles(event)) return;
       event.preventDefault();
+      if (blockWindowUpload) return;
       dragDepth += 1;
       setIsDragging(true);
     }
@@ -205,10 +216,14 @@ export default function App(): React.JSX.Element {
     function onDragOver(event: DragEvent): void {
       if (!hasFiles(event)) return;
       event.preventDefault();
+      if (blockWindowUpload && event.dataTransfer) {
+        event.dataTransfer.dropEffect = "none";
+      }
     }
 
     function onDragLeave(event: DragEvent): void {
       if (!hasFiles(event)) return;
+      if (blockWindowUpload) return;
       dragDepth = Math.max(0, dragDepth - 1);
       if (dragDepth === 0) setIsDragging(false);
     }
@@ -218,6 +233,7 @@ export default function App(): React.JSX.Element {
       event.preventDefault();
       dragDepth = 0;
       setIsDragging(false);
+      if (blockWindowUpload) return;
       if (event.dataTransfer?.files) addFiles(event.dataTransfer.files);
     }
 
@@ -233,35 +249,44 @@ export default function App(): React.JSX.Element {
       window.removeEventListener("dragleave", onDragLeave);
       window.removeEventListener("drop", onDrop);
     };
-  }, [addFiles, editingChar, editingPsy]);
+  }, [addFiles, blockWindowUpload]);
 
   function removeStaged(id: string): void {
-    setStaged((prev) => {
-      const target = prev.find((s) => s.id === id);
-      if (target) URL.revokeObjectURL(target.previewUrl);
-      return prev.filter((s) => s.id !== id);
-    });
+    const target = stagedRef.current.find((s) => s.id === id);
+    if (target) URL.revokeObjectURL(target.previewUrl);
+    setStaged((prev) => prev.filter((s) => s.id !== id));
   }
 
-  function clearStaged(): void {
-    for (const s of staged) URL.revokeObjectURL(s.previewUrl);
-    setStaged([]);
+  function clearStaged(idsToClear?: ReadonlySet<string>): void {
+    const current = stagedRef.current;
+    for (const s of current) {
+      if (!idsToClear || idsToClear.has(s.id)) {
+        URL.revokeObjectURL(s.previewUrl);
+      }
+    }
+    if (idsToClear) {
+      setStaged((prev) => prev.filter((s) => !idsToClear.has(s.id)));
+    } else {
+      setStaged([]);
+    }
   }
 
   async function handleStartRecognition(appendToExisting = false): Promise<void> {
-    if (staged.length === 0 || processing) return;
+    const batch = stagedRef.current;
+    if (batch.length === 0 || processing) return;
+    const batchIds = new Set(batch.map((s) => s.id));
     setProcessing(true);
     setFatalError(null);
     setProgress({
       stage: "loading-assets",
       current: 0,
-      total: staged.length,
+      total: batch.length,
       recognizedCharacters: 0,
       recognizedPsychubes: 0,
     });
 
     try {
-      const files = staged.map((s) => s.file);
+      const files = batch.map((s) => s.file);
       const res = await recognizeScreenshotFiles(files, (p) => setProgress(p));
 
       if (appendToExisting && hasResults) {
@@ -278,9 +303,7 @@ export default function App(): React.JSX.Element {
           const map = new Map(prev.map((p) => [p.psychubeId, p]));
           for (const item of res.psychubes) {
             const existing = map.get(item.psychubeId);
-            if (!existing || item.amplification > existing.amplification) {
-              map.set(item.psychubeId, item);
-            }
+            map.set(item.psychubeId, existing ? mergeRecognizedPsychube(existing, item) : item);
           }
           return [...map.values()];
         });
@@ -295,7 +318,7 @@ export default function App(): React.JSX.Element {
       }
 
       setHasResults(true);
-      clearStaged();
+      clearStaged(batchIds);
     } catch (err) {
       setFatalError(
         err instanceof RecognitionAssetError
@@ -341,7 +364,11 @@ export default function App(): React.JSX.Element {
     }
     if (ok) {
       setCopiedTarget(target);
-      setTimeout(() => setCopiedTarget((prev) => (prev === target ? null : prev)), 1600);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedTarget((prev) => (prev === target ? null : prev));
+        copyTimerRef.current = null;
+      }, 1600);
     } else {
       window.prompt(t("copyFailed"), url);
     }
@@ -354,6 +381,7 @@ export default function App(): React.JSX.Element {
     const maxInsight = def?.maxInsight ?? 3;
     const cleanInsight = Math.min(maxInsight, card.insight) as 0 | 1 | 2 | 3;
     const cleanLevel = clampLevelForInsight(card.level, cleanInsight);
+    const resolvedVariant = def && variantId === def.defaultVariant ? null : variantId;
 
     setCharacters((prev) => {
       const idx = prev.findIndex((c) => c.id === charId);
@@ -362,17 +390,25 @@ export default function App(): React.JSX.Element {
         insight: cleanInsight,
         level: cleanLevel,
         portray: card.portray,
-        variant: variantId,
+        variant: resolvedVariant,
         needsReview: false,
         reviewReasons: [],
-        confidence: { character: 1, variant: 1, insight: 1, level: 1, portray: 1 },
+        confidence: { character: 1, variant: 1, insight: 0.8, level: 0.8, portray: 0.8 },
         portraitCandidates: card.candidates,
         evidenceCropUrl: card.evidenceCropUrl,
         sourceFiles: [card.sourceFile],
       };
       if (idx === -1) return [nextItem, ...prev];
       const copy = [...prev];
-      copy[idx] = nextItem;
+      const merged = mergeRecognizedCharacter(copy[idx]!, nextItem);
+      const reviewReasons = merged.reviewReasons.filter((r) => r !== "variant");
+      copy[idx] = {
+        ...merged,
+        variant: resolvedVariant,
+        confidence: { ...merged.confidence, variant: 1 },
+        reviewReasons,
+        needsReview: reviewReasons.length > 0,
+      };
       return copy;
     });
     setPendingChars((prev) => prev.filter((c) => c.tempId !== tempId));
@@ -388,14 +424,14 @@ export default function App(): React.JSX.Element {
         amplification: card.amplification,
         needsReview: false,
         reviewReasons: [],
-        confidence: { psychube: 1, amplification: 1 },
+        confidence: { psychube: 1, amplification: 0.8 },
         candidates: card.candidates,
         evidenceCropUrl: card.evidenceCropUrl,
         sourceFiles: [card.sourceFile],
       };
       if (idx === -1) return [nextItem, ...prev];
       const copy = [...prev];
-      copy[idx] = nextItem;
+      copy[idx] = mergeRecognizedPsychube(copy[idx]!, nextItem);
       return copy;
     });
     setPendingPsy((prev) => prev.filter((p) => p.tempId !== tempId));
@@ -403,8 +439,15 @@ export default function App(): React.JSX.Element {
 
   function handleSaveCharacter(updated: RecognizedCharacterItem, previousId: string | null): void {
     setCharacters((prev) => {
-      const filtered = prev.filter((c) => c.id !== previousId && c.id !== updated.id);
-      return [updated, ...filtered];
+      if (previousId !== null && previousId === updated.id) {
+        return prev.map((c) => (c.id === updated.id ? updated : c));
+      }
+      const existingIdx = prev.findIndex((c) => c.id === updated.id);
+      const withoutPrev = prev.filter((c) => c.id !== previousId);
+      if (existingIdx !== -1) {
+        return withoutPrev.map((c) => (c.id === updated.id ? updated : c));
+      }
+      return [updated, ...withoutPrev];
     });
     setEditingChar(undefined);
   }
@@ -416,10 +459,15 @@ export default function App(): React.JSX.Element {
 
   function handleSavePsychube(updated: RecognizedPsychubeItem, previousId: string | null): void {
     setPsychubes((prev) => {
-      const filtered = prev.filter(
-        (p) => p.psychubeId !== previousId && p.psychubeId !== updated.psychubeId,
-      );
-      return [updated, ...filtered];
+      if (previousId !== null && previousId === updated.psychubeId) {
+        return prev.map((p) => (p.psychubeId === updated.psychubeId ? updated : p));
+      }
+      const existingIdx = prev.findIndex((p) => p.psychubeId === updated.psychubeId);
+      const withoutPrev = prev.filter((p) => p.psychubeId !== previousId);
+      if (existingIdx !== -1) {
+        return withoutPrev.map((p) => (p.psychubeId === updated.psychubeId ? updated : p));
+      }
+      return [updated, ...withoutPrev];
     });
     setEditingPsy(undefined);
   }
@@ -444,7 +492,13 @@ export default function App(): React.JSX.Element {
       setShowFutureSight(false);
       if (hasFutureContent) {
         setFutureNotice(true);
-        window.setTimeout(() => setFutureNotice(false), 3000);
+        if (futureNoticeTimerRef.current !== null) {
+          window.clearTimeout(futureNoticeTimerRef.current);
+        }
+        futureNoticeTimerRef.current = window.setTimeout(() => {
+          setFutureNotice(false);
+          futureNoticeTimerRef.current = null;
+        }, 3000);
       }
     } else {
       setShowFutureConfirm(true);
@@ -573,7 +627,9 @@ export default function App(): React.JSX.Element {
             type="file"
             multiple
             accept={ACCEPTED_IMAGE_TYPES}
-            className="visually-hidden"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
             onChange={(e) => {
               addFiles(e.target.files);
               e.target.value = "";
@@ -606,7 +662,7 @@ export default function App(): React.JSX.Element {
                     type="button"
                     className="ds-btn ds-btn--sm ds-btn--ghost"
                     disabled={processing}
-                    onClick={clearStaged}
+                    onClick={() => clearStaged()}
                   >
                     {t("clear")}
                   </button>
@@ -648,6 +704,9 @@ export default function App(): React.JSX.Element {
               </div>
 
               <div className="action-bar__exports">
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copiedTarget ? t("copied") : ""}
+                </span>
                 {exportLinks.rosterUrl && (
                   <div className="export-group">
                     <a
@@ -698,16 +757,16 @@ export default function App(): React.JSX.Element {
           {staged.length > 0 && (
             <div className="staged-strip">
               <ul className="staged-grid">
-                {staged.map((item) => (
+                {staged.map((item, idx) => (
                   <li key={item.id} className="staged-card">
                     {item.thumbFailed ? (
                       <span className="staged-card__thumb staged-card__thumb--badge" aria-hidden="true">
-                        {getFileExtLabel(item.file.name)}
+                        #{idx + 1}
                       </span>
                     ) : (
                       <img
                         src={item.previewUrl}
-                        alt={item.file.name}
+                        alt={t("stagedImageAlt", { n: idx + 1 })}
                         className="staged-card__thumb"
                         onError={() =>
                           setStaged((prev) =>
@@ -716,13 +775,10 @@ export default function App(): React.JSX.Element {
                         }
                       />
                     )}
-                    <span className="staged-card__name" title={item.file.name}>
-                      {item.file.name}
-                    </span>
                     <button
                       type="button"
                       className="ds-btn ds-btn--sm ds-btn--ghost staged-card__remove"
-                      aria-label={t("removeFileAria", { name: item.file.name })}
+                      aria-label={t("removeFileAria", { n: idx + 1 })}
                       disabled={processing}
                       onClick={() => removeStaged(item.id)}
                     >
@@ -735,7 +791,7 @@ export default function App(): React.JSX.Element {
                 <div className="staged-strip__actions">
                   <button
                     type="button"
-                    className="ds-btn ds-btn--sm ds-btn--primary"
+                    className="ds-btn ds-btn--sm ds-btn--teal"
                     disabled={processing}
                     onClick={() => void handleStartRecognition(true)}
                   >
@@ -747,7 +803,7 @@ export default function App(): React.JSX.Element {
                     type="button"
                     className="ds-btn ds-btn--sm ds-btn--ghost"
                     disabled={processing}
-                    onClick={clearStaged}
+                    onClick={() => clearStaged()}
                   >
                     {t("cancel")}
                   </button>
@@ -776,9 +832,7 @@ export default function App(): React.JSX.Element {
 
         {fileErrors.length > 0 && (
           <section className="paper notice-panel" role="alert">
-            {t("unreadableImages", {
-              files: fileErrors.map((err) => err.fileName).join(t("listSeparator")),
-            })}
+            {t("unreadableImages", { n: fileErrors.length })}
           </section>
         )}
 
@@ -876,7 +930,7 @@ export default function App(): React.JSX.Element {
                       <AssetIcon
                         kind="psychube"
                         id={item.psychubeId}
-                        alt={getPsychubeName(item.psychubeId, lang)}
+                        alt=""
                         className="psy-card__icon"
                       />
                       {item.amplification > 1 && (
@@ -962,14 +1016,18 @@ export default function App(): React.JSX.Element {
       {showFutureConfirm && (
         <div
           className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("futureWarningTitle")}
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowFutureConfirm(false);
           }}
         >
-          <div className="paper modal-card modal-card--confirm">
+          <div
+            ref={futureDialogRef}
+            className="paper modal-card modal-card--confirm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("futureWarningTitle")}
+            tabIndex={-1}
+          >
             <div className="modal-card__header">
               <h2 className="modal-card__title">{t("futureWarningTitle")}</h2>
               <button

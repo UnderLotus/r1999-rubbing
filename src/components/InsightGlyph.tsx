@@ -5,11 +5,9 @@ import { cx } from "../utils/design";
 export function InsightGlyph({
   insight,
   className,
-  tone = "default",
 }: {
   insight: number;
   className?: string;
-  tone?: "default" | "ink";
 }): React.JSX.Element {
   const level = Math.max(0, Math.min(3, Math.trunc(insight)));
   return (
@@ -18,7 +16,6 @@ export function InsightGlyph({
         "insight-glyph",
         level === 0 && "insight-glyph--zero",
         level > 0 && `insight-glyph--level-${level}`,
-        tone === "ink" && "insight-glyph--ink",
         className,
       )}
       role="img"
@@ -26,9 +23,7 @@ export function InsightGlyph({
     >
       {level > 0 && (
         <img
-          src={assetSrc(
-            `/assets/ui/insight-${level}${tone === "ink" ? "-ink" : ""}.webp`,
-          )}
+          src={assetSrc(`/assets/ui/insight-${level}.webp`)}
           alt=""
           aria-hidden="true"
         />

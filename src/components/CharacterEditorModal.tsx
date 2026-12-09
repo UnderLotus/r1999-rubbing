@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { recognitionCharacters } from "../data/recognition-catalog";
 import { getUiText } from "../i18n/ui";
 import type { InsightValue } from "../recognition/insightMatcher";
@@ -13,6 +13,7 @@ import {
   LEVEL_CAPS,
   resolveVisibleVariant,
 } from "../utils/catalogHelpers";
+import { useModalDialog } from "../utils/useModalDialog";
 import { AssetIcon } from "./AssetIcon";
 import { InsightGlyph } from "./InsightGlyph";
 
@@ -42,14 +43,9 @@ export function CharacterEditorModal({
   const [insight, setInsight] = useState<InsightValue>(item?.insight ?? 3);
   const [level, setLevel] = useState<number>(item?.level ?? 60);
   const [portray, setPortray] = useState<PortrayValue>(item?.portray ?? 0);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useModalDialog(dialogRef, true, onClose);
 
   const currentDef = charId ? characterById.get(charId) : undefined;
   const maxInsight = currentDef?.maxInsight ?? 3;
@@ -78,7 +74,7 @@ export function CharacterEditorModal({
     const nextDef = characterById.get(nextId);
     if (!nextDef) return;
     setCharId(nextId);
-    setVariant(nextDef.defaultVariant);
+    setVariant(null);
     setSkinPickerOpen(false);
     const nextInsight = Math.min(nextDef.maxInsight, insight) as InsightValue;
     setInsight(nextInsight);
@@ -100,7 +96,9 @@ export function CharacterEditorModal({
     const cleanInsight = Math.min(maxInsight, insight) as InsightValue;
     const cleanLevel = clampLevelForInsight(level, cleanInsight);
     const cleanVariant =
-      variant && currentDef.variants.includes(variant) ? variant : null;
+      variant && variant !== currentDef.defaultVariant && currentDef.variants.includes(variant)
+        ? variant
+        : null;
 
     onSave(
       {
@@ -111,7 +109,7 @@ export function CharacterEditorModal({
         variant: cleanVariant,
         needsReview: false,
         reviewReasons: [],
-        confidence: item?.confidence ?? {
+        confidence: {
           character: 1,
           variant: 1,
           insight: 1,
@@ -131,18 +129,25 @@ export function CharacterEditorModal({
   const previewVariantId = currentDef
     ? resolveVisibleVariant(currentDef.id, variant, showFutureSight)
     : null;
+  const charInFiltered = filteredChars.some((c) => c.id === charId);
+  const isDefaultSelected =
+    variant === null || (currentDef !== undefined && variant === currentDef.defaultVariant);
 
   return (
     <div
       className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={item ? getUiText(lang, "charModalAria") : getUiText(lang, "addCharacter")}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="paper modal-card">
+      <div
+        ref={dialogRef}
+        className="paper modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={item ? getUiText(lang, "charModalAria") : getUiText(lang, "addCharacter")}
+        tabIndex={-1}
+      >
         <div className="modal-card__header">
           <h2 className="modal-card__title">
             {currentDef ? getCharacterName(currentDef.id, lang) : getUiText(lang, "addCharacter")}
@@ -195,7 +200,8 @@ export function CharacterEditorModal({
             />
             <select
               className="editor-select"
-              value={filteredChars.some((c) => c.id === charId) ? charId : ""}
+              aria-label={getUiText(lang, "characterLabel")}
+              value={charInFiltered ? charId : ""}
               onChange={(e) => handleSelectChar(e.target.value)}
             >
               {filteredChars.length === 0 ? (
@@ -204,7 +210,7 @@ export function CharacterEditorModal({
                 </option>
               ) : (
                 <>
-                  {!charId && (
+                  {!charInFiltered && (
                     <option value="" disabled>
                       {getUiText(lang, "selectCharacterPlaceholder")}
                     </option>
@@ -242,24 +248,33 @@ export function CharacterEditorModal({
               {skinPickerOpen && (
                 <div className="skin-tray">
                   <div className="variant-picker">
-                    {visibleVariants.map((vId) => (
-                      <button
-                        key={vId}
-                        type="button"
-                        aria-pressed={variant === vId}
-                        className={`variant-chip ${variant === vId ? "variant-chip--active" : ""}`}
-                        onClick={() => {
-                          setVariant(vId);
-                          setSkinPickerOpen(false);
-                        }}
-                      >
-                        <AssetIcon kind="character" id={vId} alt="" />
-                      </button>
-                    ))}
+                    {visibleVariants.map((vId, idx) => {
+                      const isActive =
+                        vId === currentDef.defaultVariant ? isDefaultSelected : variant === vId;
+                      return (
+                        <button
+                          key={vId}
+                          type="button"
+                          aria-pressed={isActive}
+                          aria-label={
+                            vId === currentDef.defaultVariant
+                              ? getUiText(lang, "skinDefault")
+                              : getUiText(lang, "skinOptionAria", { n: idx + 1 })
+                          }
+                          className={`variant-chip ${isActive ? "variant-chip--active" : ""}`}
+                          onClick={() => {
+                            setVariant(vId === currentDef.defaultVariant ? null : vId);
+                            setSkinPickerOpen(false);
+                          }}
+                        >
+                          <AssetIcon kind="character" id={vId} alt="" />
+                        </button>
+                      );
+                    })}
                     <button
                       type="button"
-                      aria-pressed={variant === null}
-                      className={`ds-btn ds-btn--sm variant-default-btn ${variant === null ? "ds-btn--teal" : ""}`}
+                      aria-pressed={isDefaultSelected}
+                      className={`ds-btn ds-btn--sm variant-default-btn ${isDefaultSelected ? "ds-btn--teal" : ""}`}
                       onClick={() => {
                         setVariant(null);
                         setSkinPickerOpen(false);

@@ -89,3 +89,24 @@ test("buildExportLinks hides Roster URL when only psychubes exist", () => {
   assert.equal(empty.rosterUrl, null);
   assert.equal(empty.fleetUrl, null);
 });
+
+test("Roster and Fleet codecs both keep the first occurrence on duplicate IDs", () => {
+  const dupChars: ConfirmedCharacter[] = [
+    { id: "3105", insight: 3, level: 60, portray: 3, variant: "310504" },
+    { id: "3105", insight: 1, level: 10, portray: 0, variant: "310501" },
+  ];
+  const dupPsys: ConfirmedPsychube[] = [
+    { psychubeId: "1560", amplification: 5 },
+    { psychubeId: "1560", amplification: 1 },
+  ];
+
+  const rosterDecoded = decodeRosterShareCode(encodeRosterShareCode(dupChars));
+  assert.equal(rosterDecoded?.characters["310501"]?.portray, 3);
+  assert.equal(rosterDecoded?.activeVariant["310501"], "310504");
+
+  const fleetDecoded = decodeFleetShareToken(encodeFleetShareToken(dupChars, dupPsys));
+  assert.equal(fleetDecoded?.characters["3105"]?.portray, 3);
+  assert.equal(fleetDecoded?.characters["3105"]?.level, 60);
+  assert.equal(fleetDecoded?.characters["3105"]?.activeVariant, "310504");
+  assert.equal(fleetDecoded?.psychubes["1560"], 5);
+});

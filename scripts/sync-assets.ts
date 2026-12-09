@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 import { loadCatalogSource, type CatalogSourceSnapshot } from "./catalog-source";
@@ -58,7 +58,7 @@ const PSY_ASSET_DIR = path.join(ROOT, "public/assets/psychubes");
 const HASH_CACHE_FILE = path.join(__dirname, "data/asset-hash-cache.json");
 const POLICY_FILE = path.join(__dirname, "data/catalog-policy.json");
 const ASSET_REPO = "https://github.com/myssal/Reverse-1999-CN-Asset.git";
-const SOURCE_ROOT = path.join("/tmp", "r1999-box-rubbing-minimal-assets");
+const SOURCE_ROOT = path.join(tmpdir(), "r1999-box-rubbing-minimal-assets");
 const CHAR_SOURCE = path.join(SOURCE_ROOT, "singlebg/headicon_small");
 const PSY_SOURCE = path.join(SOURCE_ROOT, "singlebg/equip_defaulticon");
 export interface HashEntry {
@@ -515,7 +515,7 @@ async function main(): Promise<void> {
 export async function syncAssets(): Promise<void> {
   await withPipelineLock(main);
 }
-if (import.meta.url === "file://" + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   void syncAssets().catch((error) => {
     console.error(error);
     process.exitCode = 1;

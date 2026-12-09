@@ -12,10 +12,11 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { recognitionCharacters } from "../src/data/recognition-catalog";
 import { recognitionPsychubeIds } from "../src/data/recognition-psychubes";
+import { withPipelineLock } from "./sync-lock";
 import { fetchRemoteFile, isUpstreamRefreshError } from "./sync-refresh";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "public/recognition");
 const PSYCHUBE_ASSETS_DIR = path.join(ROOT, "public/assets/psychubes");
 const ASSET_REPO = "https://github.com/myssal/Reverse-1999-CN-Asset.git";
-const ASSET_SOURCE_ROOT = path.join("/tmp", "r1999-box-rubbing-minimal-assets");
+const ASSET_SOURCE_ROOT = path.join(tmpdir(), "r1999-box-rubbing-minimal-assets");
 const UTTU_MIDDLE_URL = "https://assets.merui.net/headicon_middle/";
 
 export const PORTRAIT_FP_WIDTH = 24;
@@ -190,7 +191,19 @@ function checkoutMiddlePortraits(variantIds: readonly string[]): Map<string, str
   const found = new Map<string, string>();
   if (variantIds.length === 0) return found;
 
-  if (!existsSync(path.join(ASSET_SOURCE_ROOT, ".git"))) {
+  let reusedClone = existsSync(path.join(ASSET_SOURCE_ROOT, ".git"));
+  if (reusedClone) {
+    try {
+      execFileSync("git", ["pull", "--depth", "1", "--ff-only"], {
+        cwd: ASSET_SOURCE_ROOT,
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+    } catch {
+      rmSync(ASSET_SOURCE_ROOT, { recursive: true, force: true });
+      reusedClone = false;
+    }
+  }
+  if (!reusedClone) {
     execFileSync(
       "git",
       ["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", ASSET_REPO, ASSET_SOURCE_ROOT],
@@ -219,6 +232,12 @@ function checkoutMiddlePortraits(variantIds: readonly string[]): Map<string, str
       encoding: "utf-8",
       stdio: ["pipe", "pipe", "pipe"],
     });
+    if (!reusedClone) {
+      execFileSync("git", ["checkout"], {
+        cwd: ASSET_SOURCE_ROOT,
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+    }
     for (const id of variantIds) {
       const fullPath = path.join(ASSET_SOURCE_ROOT, `singlebg/headicon_middle/${id}.png`);
       if (existsSync(fullPath)) found.set(id, fullPath);
@@ -357,11 +376,13 @@ async function main(): Promise<void> {
   if (portraitsDir) {
     await buildPortraitsFromDir(portraitsDir);
   } else if (syncPortraits) {
-    await syncPortraitsIncrementally();
+    await withPipelineLock(syncPortraitsIncrementally);
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

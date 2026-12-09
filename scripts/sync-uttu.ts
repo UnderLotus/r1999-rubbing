@@ -4,7 +4,7 @@
  */
 
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { loadCatalogPolicy } from "./catalog-policy";
 import type { ArcanistEntryFull } from "./skin-utils";
@@ -144,7 +144,7 @@ export async function synchronizeUttu(): Promise<void> {
   );
 }
 
-if (import.meta.url === "file://" + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   void withPipelineLock(synchronizeUttu).catch((error) => {
     console.error(error);
     process.exitCode = 1;

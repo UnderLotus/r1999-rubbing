@@ -304,7 +304,7 @@ export function encodeFleetShareToken(
 
   const uniqueChars = new Map<string, ConfirmedCharacter>();
   for (const ch of characters) {
-    if (numericId(ch.id) !== null && charById.has(ch.id)) {
+    if (!uniqueChars.has(ch.id) && numericId(ch.id) !== null && charById.has(ch.id)) {
       uniqueChars.set(ch.id, ch);
     }
   }
@@ -315,7 +315,7 @@ export function encodeFleetShareToken(
 
   const uniquePsy = new Map<string, number>();
   for (const p of psychubes) {
-    if (numericId(p.psychubeId) !== null && knownPsychubes.has(p.psychubeId)) {
+    if (!uniquePsy.has(p.psychubeId) && numericId(p.psychubeId) !== null && knownPsychubes.has(p.psychubeId)) {
       uniquePsy.set(p.psychubeId, p.amplification);
     }
   }

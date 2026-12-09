@@ -229,7 +229,7 @@ export function matchCharacterPortrait(
     charId: charResolved ? top.charId : null,
     variantId: variantResolved ? top.variantId : null,
     charConfidence: top.score,
-    variantConfidence: top.score,
+    variantConfidence: variantResolved ? top.score : 0,
     charStatus: charResolved ? "resolved" : "ambiguous",
     variantStatus: variantResolved ? "resolved" : charResolved ? "ambiguous" : "low-confidence",
     candidates: topCandidates,

@@ -98,7 +98,7 @@ export function PendingReviewPanel({
                       <AssetIcon
                         kind="character"
                         id={cand.variantId}
-                        alt={getCharacterName(cand.charId, lang)}
+                        alt=""
                         className="pending-cand-btn__icon"
                       />
                     </span>
@@ -142,7 +142,7 @@ export function PendingReviewPanel({
                       <AssetIcon
                         kind="psychube"
                         id={cand.value}
-                        alt={getPsychubeName(cand.value, lang)}
+                        alt=""
                         className="pending-cand-btn__icon"
                       />
                     </span>

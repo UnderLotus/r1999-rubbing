@@ -139,12 +139,6 @@ img {
 .repo-banner:hover .repo-banner__url {
   color: inherit;
 }
-.storage-warn {
-  padding: 8px 12px;
-  background: var(--accent-gold-soft);
-  border: 1px solid var(--accent-gold);
-  font-size: 12px;
-}
 @media (max-width: 640px) {
   html,
   body {

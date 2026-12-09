@@ -7,11 +7,19 @@ import { buildExportLinks } from "../src/codecs/exportLinks";
 import { decodeFleetShareToken } from "../src/codecs/fleetCodec";
 import { decodeRosterShareCode } from "../src/codecs/rosterCodec";
 import { createLevelOcrSession, parseAmplificationFromRaw, parseLevelFromRaw } from "../src/recognition/levelOcr";
-import { recognizeRasterBatch, type RecognitionResources } from "../src/recognition/recognizeBatch";
+import {
+  mergeRecognizedCharacter,
+  mergeRecognizedPsychube,
+  recognizeRasterBatch,
+  type RecognitionResources,
+  type RecognizedCharacterItem,
+  type RecognizedPsychubeItem,
+} from "../src/recognition/recognizeBatch";
 import {
   buildInsightMaskTemplate,
   parsePortraitPack,
   parsePsychubePack,
+  sampleBilinearRGBA,
   type PortraitPackMeta,
   type PsychubePackMeta,
   type RgbaRaster,
@@ -66,6 +74,122 @@ test("parseLevelFromRaw & parseAmplificationFromRaw handle noisy OCR strings", (
   assert.equal(parseAmplificationFromRaw("I"), 1);
   assert.equal(parseAmplificationFromRaw("S"), 5);
   assert.equal(parseAmplificationFromRaw("9"), null);
+});
+
+test("sampleBilinearRGBA clamps negative and out-of-bounds coordinates safely", () => {
+  // 2x2 RGBA image with contrasting top-left (10,20,30) and bottom-right (240,250,255)
+  const img: RgbaRaster = {
+    width: 2,
+    height: 2,
+    data: new Uint8Array([
+      10, 20, 30, 255, 200, 210, 220, 255,
+      40, 50, 60, 255, 240, 250, 255, 255,
+    ]),
+  };
+  assert.deepEqual(sampleBilinearRGBA(img, -5.5, -3.2), [10, 20, 30]);
+  assert.deepEqual(sampleBilinearRGBA(img, 10.7, 9.1), [240, 250, 255]);
+});
+
+test("mergeRecognizedCharacter preserves resolved variant and manual edits over ambiguous/lower-confidence matches", () => {
+  const resolved: RecognizedCharacterItem = {
+    id: "3105",
+    insight: 3,
+    level: 60,
+    portray: 3,
+    variant: "310504",
+    needsReview: false,
+    reviewReasons: [],
+    confidence: { character: 0.9, variant: 0.85, level: 0.95, insight: 0.9, portray: 0.9 },
+    portraitCandidates: [],
+    evidenceCropUrl: null,
+    sourceFiles: ["a.png"],
+  };
+  const ambiguousIncoming: RecognizedCharacterItem = {
+    id: "3105",
+    insight: 3,
+    level: 60,
+    portray: 3,
+    variant: null,
+    needsReview: true,
+    reviewReasons: ["variant"],
+    confidence: { character: 0.95, variant: 0, level: 0.9, insight: 0.8, portray: 0.8 },
+    portraitCandidates: [],
+    evidenceCropUrl: null,
+    sourceFiles: ["b.png"],
+  };
+
+  const merged = mergeRecognizedCharacter(resolved, ambiguousIncoming);
+  assert.equal(merged.variant, "310504");
+  assert.equal(merged.confidence.variant, 0.85);
+  assert.equal(merged.needsReview, false);
+
+  const unresolvedBoth = mergeRecognizedCharacter(
+    { ...ambiguousIncoming, sourceFiles: ["a.png"] },
+    { ...ambiguousIncoming, sourceFiles: ["b.png"] },
+  );
+  assert.equal(unresolvedBoth.variant, null);
+  assert.ok(unresolvedBoth.reviewReasons.includes("variant"));
+  assert.equal(unresolvedBoth.needsReview, true);
+
+  const confirmedDefault: RecognizedCharacterItem = {
+    ...resolved,
+    variant: null,
+    confidence: { ...resolved.confidence, variant: 1 },
+    sourceFiles: ["c.png"],
+  };
+  const mergedDefault = mergeRecognizedCharacter(resolved, confirmedDefault);
+  assert.equal(mergedDefault.variant, null);
+  assert.equal(mergedDefault.confidence.variant, 1);
+  assert.equal(mergedDefault.needsReview, false);
+  assert.deepEqual(mergedDefault.reviewReasons, []);
+
+  const resolvedFromAmbiguous = mergeRecognizedCharacter(unresolvedBoth, confirmedDefault);
+  assert.equal(resolvedFromAmbiguous.variant, null);
+  assert.equal(resolvedFromAmbiguous.confidence.variant, 1);
+  assert.equal(resolvedFromAmbiguous.needsReview, false);
+  assert.deepEqual(resolvedFromAmbiguous.reviewReasons, []);
+});
+
+test("mergeRecognizedPsychube clears stale review reason on higher-confidence match and prefers higher amp", () => {
+  const lowConf: RecognizedPsychubeItem = {
+    psychubeId: "1565",
+    amplification: 1,
+    needsReview: true,
+    reviewReasons: ["amplification"],
+    confidence: { psychube: 0.8, amplification: 0.3 },
+    candidates: [],
+    evidenceCropUrl: null,
+    sourceFiles: ["a.png"],
+  };
+  const highConfAmp1: RecognizedPsychubeItem = {
+    psychubeId: "1565",
+    amplification: 1,
+    needsReview: false,
+    reviewReasons: [],
+    confidence: { psychube: 0.95, amplification: 0.92 },
+    candidates: [],
+    evidenceCropUrl: null,
+    sourceFiles: ["b.png"],
+  };
+  const mergedClean = mergeRecognizedPsychube(lowConf, highConfAmp1);
+  assert.equal(mergedClean.amplification, 1);
+  assert.equal(mergedClean.confidence.amplification, 0.92);
+  assert.equal(mergedClean.needsReview, false);
+  assert.deepEqual(mergedClean.reviewReasons, []);
+
+  const highAmp: RecognizedPsychubeItem = {
+    psychubeId: "1565",
+    amplification: 5,
+    needsReview: false,
+    reviewReasons: [],
+    confidence: { psychube: 0.85, amplification: 0.88 },
+    candidates: [],
+    evidenceCropUrl: null,
+    sourceFiles: ["c.png"],
+  };
+  const mergedHigher = mergeRecognizedPsychube(mergedClean, highAmp);
+  assert.equal(mergedHigher.amplification, 5);
+  assert.equal(mergedHigher.needsReview, false);
 });
 
 test("End-to-end psychube recognition (full + 16:9 crop) & Fleet share URL round-trip", async () => {

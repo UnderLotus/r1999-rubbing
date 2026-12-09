@@ -19,9 +19,3 @@
 .insight-glyph--zero {
   opacity: 0;
 }
-.insight-glyph--ink img {
-  filter: none;
-}
-.export-card__stats .insight-glyph img {
-  filter: none;
-}

@@ -5,17 +5,15 @@ import {
   psychubeAssetPath,
 } from "../utils/assets";
 
-/** 角色（正方形）或心相（裁切）圖；統一 AssetIcon frame（LOC-39） */
+/** 角色（正方形）或心相圖示，載入失敗時退回縮寫佔位。 */
 export function AssetIcon(props: {
   kind: "character" | "psychube";
   id: string;
   alt: string;
   className?: string;
-  rounded?: boolean;
   loading?: "eager" | "lazy";
 }): React.JSX.Element {
-  const { kind, id, alt, className, rounded, loading = "lazy" } = props;
-  const [failed, setFailed] = useState(false);
+  const { kind, id, alt, className, loading = "lazy" } = props;
   const src = useMemo(
     () =>
       assetSrc(
@@ -23,12 +21,14 @@ export function AssetIcon(props: {
       ),
     [kind, id],
   );
-  if (failed) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  if (failedSrc === src) {
     return (
       <span
         className={className}
-        role="img"
-        aria-label={alt}
+        role={alt ? "img" : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -38,7 +38,6 @@ export function AssetIcon(props: {
           background: "var(--surface-dark)",
           color: "var(--ink-muted)",
           fontSize: 10,
-          borderRadius: rounded ? 2 : 0,
         }}
       >
         {alt.slice(0, 2)}
@@ -52,8 +51,12 @@ export function AssetIcon(props: {
       alt={alt}
       loading={loading}
       decoding="async"
-      onError={() => setFailed(true)}
-      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      onError={() => setFailedSrc(src)}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: kind === "psychube" ? "contain" : "cover",
+      }}
     />
   );
 }

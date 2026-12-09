@@ -1,12 +1,14 @@
 /** Diff CN package Skins against the ArcanistMap listing used to build the catalog. */
 
 import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import type { CnPackageSkin } from "./catalog-composition";
 import type { ArcanistEntryFull } from "./skin-utils";
 
 export const DEFAULT_MAPPING_DIFF_FILE = path.join(
-  "/tmp/r1999-box-rubbing-sync",
+  tmpdir(),
+  "r1999-box-rubbing-sync",
   "skin-mapping-diff.json",
 );
 

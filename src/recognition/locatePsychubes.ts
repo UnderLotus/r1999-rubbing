@@ -339,13 +339,16 @@ function correctColumnPhase(
       score += anchors[i + support - 1].score;
     }
 
+    const profileAt = (position: number): number =>
+      profile[Math.max(0, Math.min(profile.length - 1, Math.round(position)))] ?? 0;
+
     let sequenceFirst = sample[0].x;
     const candidateStarts: number[] = [];
     const hasPriorFullRun = runs.some((run) => run.start < sequenceFirst && run.end - run.start >= cardWidth * locator.fullRunMinWidthRatio);
     while (hasPriorFullRun && candidateStarts.length < maxColumns) {
       const previous = sequenceFirst - period;
       if (previous < -edgeInset || previous + cardWidth > width + edgeInset) break;
-      if (profile[Math.round(previous)] < threshold) break;
+      if (profileAt(previous) < threshold) break;
       sequenceFirst = previous;
     }
     for (let index = 0; index < support && candidateStarts.length < maxColumns; index += 1) {
@@ -355,7 +358,7 @@ function correctColumnPhase(
     while (candidateStarts.length < maxColumns) {
       const next = sequenceFirst + candidateStarts.length * period;
       if (next <= edgeInset || next + cardWidth >= width - edgeInset) break;
-      if (!columnSupported(next) && profile[Math.round(next)] < threshold) break;
+      if (!columnSupported(next) && profileAt(next) < threshold) break;
       candidateStarts.push(next);
     }
     const sampleSupport = sample.filter((anchor) => columnSupported(anchor.x)).length;
@@ -381,7 +384,10 @@ function correctColumnPhase(
     for (let index = firstIndex; index <= lastIndex && candidateStarts.length < maxColumns; index += 1) candidateStarts.push(phase + index * pitch);
     const supportedStarts = candidateStarts.filter((start) => start >= -edgeInset && start + cardWidth <= width + edgeInset && hasRunSupport(start) && columnSupported(start));
     if (supportedStarts.length === 0) continue;
-    const score = supportedStarts.reduce((sum, start) => sum + Math.max(0, profile[Math.round(start)] - threshold), 0);
+    const score = supportedStarts.reduce((sum, start) => {
+      const idx = Math.max(0, Math.min(profile.length - 1, Math.round(start)));
+      return sum + Math.max(0, (profile[idx] ?? 0) - threshold);
+    }, 0);
     const tieDistance = Math.abs(supportedStarts[0] - expectedOrigin);
     if (score > bestScore || (score === bestScore && tieDistance < bestTieDistance)) {
       bestStarts = supportedStarts;

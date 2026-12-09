@@ -3,10 +3,12 @@
  * This entry never touches supplement metadata, images, admission or release.
  */
 
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { withPipelineLock } from "./sync-lock";
 import { refreshUttuNames } from "./uttu-names";
 
-if (import.meta.url === "file://" + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   void withPipelineLock(async () => {
     console.log("sync:uttu-names — exact-ID locale names\n");
     const refreshed = refreshUttuNames();

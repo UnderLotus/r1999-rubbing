@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { replaceDirectoryWithRollback } from "./rollback-directory";
 import {
@@ -114,7 +114,7 @@ export async function synchronizeCnDirectory(
   }
 }
 
-if (import.meta.url === "file://" + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   void withPipelineLock(synchronizeCnDirectory).catch((error) => {
     console.error(error);
     process.exitCode = 1;

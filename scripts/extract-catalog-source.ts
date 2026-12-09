@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   CATALOG_SOURCE_FILE,
   loadCatalogSource,
@@ -188,4 +188,6 @@ export function extractCatalogSource(): void {
   reportUnmappedCnSkins(mappingDiff, persisted ? MAPPING_DIFF_FILE : null);
 }
 
-if (import.meta.url === "file://" + process.argv[1]) extractCatalogSource();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  extractCatalogSource();
+}

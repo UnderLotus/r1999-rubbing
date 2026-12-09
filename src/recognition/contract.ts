@@ -1,30 +1,18 @@
 /**
- * 共同資料契約（spec §5.1 三層模型、附錄 A1 幾何型別、附錄 A2 校準表型別鏡射）。
- *
- * 三層資料流：
- * 1. 辨識觀測（單一來源）：CharacterObservation / PsychubeObservation
- * 2. 合併後待確認項：MergedCharacter
- * 3. 人工確認後最終輸出：ConfirmedCharacter / ConfirmedPsychube（匯入 payload 的唯一來源）
- *
- * 逐欄位結果只有「有值」或「未定案」兩種狀態，禁止用預設值填未辨識欄位。
+ * 辨識管線與匯出共用資料契約（欄位結果、確認輸出與 geometry.json 校準型別）。
  */
 
-// ── §5.1 逐欄位結果 ────────────────────────────────────────────────
-
-/** 有值的逐欄位結果。 */
 export interface ResolvedField<T> {
   value: T;
   confidence: number;
 }
 
-/** 未定案原因。 */
 export type UnresolvedReason =
-  | 'low-confidence' // 信心度低於門檻
-  | 'ambiguous-candidates' // 前兩名候選差距過小
-  | 'merge-conflict' // 來源同欄衝突且信心度相近
-  | 'legality-conflict'; // 合併後違反 LEVEL_CAPS 或 legalInsights()
+  | 'low-confidence'
+  | 'ambiguous-candidates'
+  | 'merge-conflict'
+  | 'legality-conflict';
 
-/** 未定案的逐欄位結果：保留候選與各來源原值，交由人工確認。 */
 export interface UnresolvedField<T> {
   unresolved: true;
   reason: UnresolvedReason;
@@ -34,49 +22,12 @@ export interface UnresolvedField<T> {
 
 export type Field<T> = ResolvedField<T> | UnresolvedField<T>;
 
-// ── 辨識觀測（單一來源） ──────────────────────────────────────────
-
-/** 單一來源（一張截圖的一張卡）的角色觀測。crop 為該卡裁切，供人工確認與衝突回溯。 */
-export interface CharacterObservation {
-  sourceIndex: number;
-  /** 身分定案後才進入合併；unresolved 時整卡走人工確認旁路，不以猜測 ID 參與去重。 */
-  character: Field<{ id: string; name: string }>;
-  insight: Field<0 | 1 | 2 | 3>;
-  level: Field<number>;
-  portray: Field<0 | 1 | 2 | 3 | 4 | 5>;
-  /** 皮膚（6 位 variant ID）。無有效觀測時為 unresolved；未定案可匯出。 */
-  variant: Field<string>;
-  crop: ImageBitmap;
-}
-
-/** 單一來源的心相觀測。 */
-export interface PsychubeObservation {
-  sourceIndex: number;
-  psychubeId: Field<string>;
-  amplification: Field<1 | 2 | 3 | 4 | 5>;
-  crop: ImageBitmap;
-}
-
-// ── 合併後待確認項 ────────────────────────────────────────────────
-
-/** 跨來源合併後的角色待確認項。id 為官方 Base ID，存在即代表身分已定案。 */
-export interface MergedCharacter {
-  id: string;
-  insight: Field<0 | 1 | 2 | 3>;
-  level: Field<number>;
-  portray: Field<0 | 1 | 2 | 3 | 4 | 5>;
-  variant: Field<string>;
-  sources: Array<{ sourceIndex: number; observation: CharacterObservation }>;
-}
-
-// ── 人工確認後的最終輸出（匯入 payload 的唯一來源） ──────────────
-
 export interface ConfirmedCharacter {
   id: string;
   insight: 0 | 1 | 2 | 3;
   level: number;
   portray: 0 | 1 | 2 | 3 | 4 | 5;
-  /** 使用者可顯式保留未知（目標站顯示預設皮膚）。 */
+  /** null 代表使用目標站預設外觀。 */
   variant: string | null;
 }
 
@@ -85,20 +36,12 @@ export interface ConfirmedPsychube {
   amplification: 1 | 2 | 3 | 4 | 5;
 }
 
-// ── 附錄 A1 幾何型別與座標系 ──────────────────────────────────────
-
-/** normalized image coordinates; a candidate frame may exceed 0..1 before viewport cropping. */
+/** Normalized image coordinates; a candidate frame may exceed 0..1 before viewport cropping. */
 export interface Rect {
   x: number;
   y: number;
   w: number;
   h: number;
-}
-
-export interface TextBox {
-  text: string;
-  box: Rect;
-  confidence: number;
 }
 
 /**
@@ -112,28 +55,18 @@ export interface RecognitionRaster {
   channels?: 1 | 3 | 4;
 }
 
-/**
- * Candidate geometry only. It is an inferred full-card frame and may exceed the image
- * bounds; consumers intersect it with the runtime viewport before cropping.
- * Completeness and ROI visibility belong to ticket 21, not this seam.
- */
+/** Candidate geometry only; inferred full-card frame that may exceed the image bounds. */
 export interface CardFrame {
   sourceIndex: number;
   frame: Rect;
 }
 
-// ── 附錄 A2 校準表（geometry.json）型別鏡射 ───────────────────────
-
-/** 判定門檻；唯一權威是校準表（見 confidence.ts）。 */
 export interface Thresholds {
   reliable: number;
   margin: number;
 }
 
-/**
- * 卡寬單位（WU）矩形：x／w 為卡寬比例，yFromBottom 為距卡框底緣的卡寬倍數。
- * ROI 一律以此表達——以卡框比例表達的 ROI 無法跨版型通用（見 geometry.json unitDoc）。
- */
+/** 卡寬單位（WU）矩形：x／w 為卡寬比例，yFromBottom 為距卡框底緣的卡寬倍數。 */
 export interface CardWidthRect {
   x: number;
   w: number;
@@ -149,36 +82,24 @@ export interface CardWidthRectFromTop {
   h: number;
 }
 
-/** Historical Lv-text calibration retained for diagnostics; production ticket09 does not consume OCR anchors. */
+/** Legacy Lv-text calibration retained in geometry.json for diagnostics. */
 export interface AnchorCalibration {
-  /** 錨點文字帶中心相對卡框左緣的卡寬比例。 */
   xCenterRatio: number;
-  /** 容許偏差（卡寬比例）。 */
   xTolerance: number;
-  /** 文字帶寬度（卡寬比例）。 */
   widthRatio: number;
-  /** 文字帶底緣距卡框底緣的卡寬倍數。 */
   yBotWU: number;
-  /** 文字帶高度（卡寬倍數）。 */
   heightWU: number;
 }
 
-/** 四個核心 ROI；characterArea 是可選人物/skin ROI。票 21 使用它們判定可見性，候選框不攜帶該結果。 */
 export interface CharacterRoi {
   insight: CardWidthRect;
   level: CardWidthRect;
   name: CardWidthRect;
   portray: CardWidthRect;
-  /** 角色頭臉核心區（skin matching 比對範圍，票 14 共用）。 */
   characterArea: CardWidthRect;
 }
 
-/**
- * 校準表 geometry.json 的型別鏡射（見 spec 附錄 A2 與票 08 報告 §6）。
- *
- * 只鏡射程式消費的結構欄位；散文說明欄位（unitDoc／anchorDoc／roiDoc／measuredFrom／notes／
- * ampTemplates 等）不鏡射——數值與欄位的唯一權威一律是 geometry.json 本身。
- */
+/** geometry.json 的型別鏡射。 */
 export interface GeometryCalibration {
   version: number;
   frozen: boolean;

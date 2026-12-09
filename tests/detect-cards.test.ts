@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import sharp from 'sharp';
@@ -17,8 +18,17 @@ import type {
 } from '../src/recognition/contract';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const HEIC_CACHE = '/tmp/ticket09-heic-cache';
+const HEIC_CACHE = path.join(tmpdir(), 'r1999-box-rubbing-heic-cache');
 const CALIBRATION = geometry as GeometryCalibration;
+const HAS_SIPS = (() => {
+  if (process.platform !== 'darwin') return false;
+  try {
+    execFileSync('sips', ['--help'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
 
 function raster(width: number, height: number, rows: readonly number[], cardWidth: number, cardHeight: number): RecognitionRaster {
   const data = new Uint8Array(width * height);
@@ -175,11 +185,17 @@ test('all EN/TW/JP/KR real rasters: independent visible-card count gate', async 
   type Manifest = { columns: number; samples: Array<{ file: string; visibleRows: number; expectedCandidates: number }> };
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'tests/fixtures/production-grid-manifest.json'), 'utf8')) as Manifest;
   assert.equal(manifest.columns, 6);
-  const available = manifest.samples.filter((sample) =>
+  const present = manifest.samples.filter((sample) =>
     existsSync(path.join(ROOT, 'docs/demo_photo/char', sample.file)),
   );
+  const available = HAS_SIPS
+    ? present
+    : present.filter((sample) => !/\.(heic|heif)$/i.test(sample.file));
+  if (!HAS_SIPS && available.length < present.length) {
+    t.diagnostic(`skipped ${present.length - available.length} HEIC sample(s): sips unavailable on ${process.platform}`);
+  }
   if (available.length === 0) {
-    t.skip('local demo_photo fixtures not present');
+    t.skip('local decodable demo_photo fixtures not present');
     return;
   }
   let truth = 0;

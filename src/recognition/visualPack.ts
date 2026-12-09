@@ -218,12 +218,14 @@ export function sampleBilinearRGBA(
   fy: number,
 ): [number, number, number] {
   const { width: imgW, height: imgH, data } = raster;
-  const x0 = Math.max(0, Math.min(imgW - 1, Math.floor(fx)));
-  const y0 = Math.max(0, Math.min(imgH - 1, Math.floor(fy)));
+  const cx = Math.max(0, Math.min(imgW - 1, fx));
+  const cy = Math.max(0, Math.min(imgH - 1, fy));
+  const x0 = Math.floor(cx);
+  const y0 = Math.floor(cy);
   const x1 = Math.min(imgW - 1, x0 + 1);
   const y1 = Math.min(imgH - 1, y0 + 1);
-  const dx = fx - x0;
-  const dy = fy - y0;
+  const dx = cx - x0;
+  const dy = cy - y0;
   const i00 = (y0 * imgW + x0) * 4;
   const i10 = (y0 * imgW + x1) * 4;
   const i01 = (y1 * imgW + x0) * 4;

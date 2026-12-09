@@ -5,8 +5,9 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
-const LOCK_FILE = path.join("/tmp", "r1999-box-rubbing-sync.lock");
+const LOCK_FILE = path.join(tmpdir(), "r1999-box-rubbing-sync.lock");
 function processIsAlive(pid: number): boolean {
   if (!Number.isInteger(pid) || pid <= 0) return false;
   try {

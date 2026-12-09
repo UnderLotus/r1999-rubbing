@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadCnJSON } from "./sync-cn-data";
 import {
   fetchRemoteText,
@@ -325,7 +325,7 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === "file://" + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   void withPipelineLock(main).catch((error) => {
     console.error(error);
     process.exitCode = 1;

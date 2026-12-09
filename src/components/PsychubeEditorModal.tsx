@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { recognitionPsychubes } from "../data/recognition-psychube-details";
 import { getUiText } from "../i18n/ui";
 import type { ScreenshotLanguage } from "../recognition/languages";
 import type { RecognizedPsychubeItem } from "../recognition/recognizeBatch";
 import { getPsychubeName } from "../utils/catalogHelpers";
+import { useModalDialog } from "../utils/useModalDialog";
 import { AssetIcon } from "./AssetIcon";
 
 export interface PsychubeEditorModalProps {
@@ -28,14 +29,9 @@ export function PsychubeEditorModal({
     item?.amplification ?? 1,
   );
   const [search, setSearch] = useState<string>("");
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useModalDialog(dialogRef, true, onClose);
 
   const availablePsychubes = useMemo(
     () =>
@@ -61,7 +57,7 @@ export function PsychubeEditorModal({
         amplification,
         needsReview: false,
         reviewReasons: [],
-        confidence: item?.confidence ?? { psychube: 1, amplification: 1 },
+        confidence: { psychube: 1, amplification: 1 },
         candidates: item?.candidates ?? [],
         evidenceCropUrl: item?.evidenceCropUrl ?? null,
         sourceFiles: item?.sourceFiles ?? [],
@@ -70,17 +66,23 @@ export function PsychubeEditorModal({
     );
   }
 
+  const psyInFiltered = filtered.some((p) => p.id === psychubeId);
+
   return (
     <div
       className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label={item ? getUiText(lang, "psyModalAria") : getUiText(lang, "addPsychube")}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="paper modal-card">
+      <div
+        ref={dialogRef}
+        className="paper modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={item ? getUiText(lang, "psyModalAria") : getUiText(lang, "addPsychube")}
+        tabIndex={-1}
+      >
         <div className="modal-card__header">
           <h2 className="modal-card__title">
             {psychubeId ? getPsychubeName(psychubeId, lang) : getUiText(lang, "addPsychube")}
@@ -133,7 +135,8 @@ export function PsychubeEditorModal({
             />
             <select
               className="editor-select"
-              value={filtered.some((p) => p.id === psychubeId) ? psychubeId : ""}
+              aria-label={getUiText(lang, "psychubeLabel")}
+              value={psyInFiltered ? psychubeId : ""}
               onChange={(e) => {
                 if (e.target.value) setPsychubeId(e.target.value);
               }}
@@ -144,7 +147,7 @@ export function PsychubeEditorModal({
                 </option>
               ) : (
                 <>
-                  {!psychubeId && (
+                  {!psyInFiltered && (
                     <option value="" disabled>
                       {getUiText(lang, "selectPsychubePlaceholder")}
                     </option>
