@@ -1,0 +1,40 @@
+{
+  "name": "r1999-box-rubbing",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:catalog && tsc -b && vite build",
+    "build:source": "tsx scripts/extract-catalog-source.ts",
+    "build:catalog": "tsx scripts/build-recognition-catalog.ts",
+    "build:fingerprints": "tsx scripts/build-visual-fingerprints.ts",
+    "sync:gl": "tsx scripts/sync-gl-data.ts",
+    "sync:cn": "tsx scripts/sync-cn-data.ts",
+    "sync:names": "tsx scripts/sync-name-fallbacks.ts",
+    "sync:order": "tsx scripts/sync-release-order.ts",
+    "sync:uttu": "tsx scripts/sync-uttu.ts",
+    "sync:uttu-names": "tsx scripts/sync-uttu-names.ts",
+    "sync:assets": "tsx scripts/sync-assets.ts",
+    "sync": "tsx scripts/sync-all.ts",
+    "preview": "vite preview",
+    "test": "tsx --test tests/codecs.test.ts tests/i18n.test.ts tests/visual-pipeline.test.ts tests/detect-cards.test.ts tests/locate-psychubes.test.ts tests/decode-image.test.ts tests/languages.test.ts tests/character-card-view.test.ts tests/recognition-catalog.test.ts tests/recognition-catalog-golden.test.ts tests/recognition-catalog-build.test.ts tests/recognition-assets.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "heic2any": "^0.0.4",
+    "onnxruntime-web": "1.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.35.4",
+    "tsx": "^4.23.13",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

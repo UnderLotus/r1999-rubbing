@@ -1,0 +1,26 @@
+/* 逐字取自 r1999-timekeeper-fleet 的 layout.css（票 06 認領復用）：.lang-switcher 區塊。
+   裁剪掉該檔 topbar 專屬的 media query 覆寫（flex-basis 屬隊伍頁版面，本工具不需要）。 */
+.lang-switcher {
+  display: inline-flex;
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.lang-switcher button {
+  height: var(--control-h-sm);
+  min-width: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-right: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+.lang-switcher button:last-child {
+  border-right: 0;
+}
+.lang-switcher button[data-active="true"] {
+  background: var(--surface-dark);
+  color: var(--ink-inverse);
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="REVERSE: 1999 角色拓印">
+  <rect width="32" height="32" fill="#eee8da" />
+  <rect x="3.5" y="3.5" width="25" height="25" fill="none" stroke="#292521" stroke-width="3" />
+  <text
+    x="16"
+    y="23"
+    text-anchor="middle"
+    font-family="Georgia, 'Noto Serif TC', serif"
+    font-size="18"
+    font-weight="700"
+    fill="#292521"
+  >9</text>
+</svg>

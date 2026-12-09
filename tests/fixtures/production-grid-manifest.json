@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "columns": 6,
+  "sourceRoot": "docs/demo_photo/char",
+  "truth": "manual visible-row count from original screenshots; every visible row contains six card candidates, including clipped rows",
+  "samples": [
+    {
+      "file": "en/2026-09-16 15.19.46.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "en/2026-09-16 15.20.04.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "en/IMG_3839.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "en/IMG_3840.png",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": true
+    },
+    {
+      "file": "jp/1999_2026_09_15_20_38_52.PNG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "jp/1999_2026_09_15_20_39_01.PNG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "jp/IMG_8752.PNG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "jp/IMG_8753.PNG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "kr/IMG_2694.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "kr/IMG_2695.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "mobile_tw/IMG_6667.HEIC",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "mobile_tw/IMG_6668.HEIC",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "mobile_tw/IMG_6669.HEIC",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6670.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6671.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6672.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6673.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6674.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "mobile_tw/IMG_6675.HEIC",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6679.JPG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "pad_tw/IMG_6680.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6681.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6682.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6683.JPG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6684.JPG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6685.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6686.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6687.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6688.JPG",
+      "visibleRows": 3,
+      "expectedCandidates": 18,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pad_tw/IMG_6689.JPG",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": false
+    },
+    {
+      "file": "pc_cn/image.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": true
+    },
+    {
+      "file": "pc_cn/image1.png",
+      "visibleRows": 2,
+      "expectedCandidates": 12,
+      "coordinateTruth": false
+    }
+  ],
+  "coordinateTruth": "card-frame-truth.json rows with source-pixel visible/full frames and per-ROI three-state annotations; coordinateTruth marks samples covered by that manifest.",
+  "coordinateTruthCount": 168,
+  "coordinateTruthSamples": 14
+}

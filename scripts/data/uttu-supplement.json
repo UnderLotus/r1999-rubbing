@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "profilesUrl": "https://uttu.merui.net/profiles/",
+    "garmentsUrl": "https://uttu.merui.net/garments/",
+    "headiconSmallUrl": "https://assets.merui.net/headicon_small/",
+    "equipDefaultIconUrl": "https://assets.merui.net/equip_defaulticon/"
+  },
+  "characters": [],
+  "skins": []
+}

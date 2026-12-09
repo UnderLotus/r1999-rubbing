@@ -1,0 +1,128 @@
+{
+  "source": "docs/demo_photo/psy/IMG_6690.HEIC",
+  "derived": "tests/fixtures/psychube/IMG_6690.png",
+  "sourceSha256": "2ef9297535fa13db34b1e2ecf6c87d535bd0f60dcf851f547a6e80fb1b42a82c",
+  "derivedSha256": "4bd90eafd92588f6006b5ffec5fe45269a5532a366eb7d52ce6019fd52b2b62c",
+  "width": 2622,
+  "height": 1206,
+  "channels": 3,
+  "generatedBy": "sips -s format png docs/demo_photo/psy/IMG_6690.HEIC --out tests/fixtures/psychube/IMG_6690.png",
+  "frameGroundTruth": {
+    "verifiedBy": "manual visual inspection plus scripts/measure/measure-grid.ts and scripts/measure/amp.ts",
+    "positionTolerancePx": 4,
+    "cardWidthPx": 201.9,
+    "cardHeightPx": 207.9,
+    "columnPitchPx": 282.5,
+    "rowPitchPx": 249,
+    "columns": [
+      640,
+      921,
+      1204,
+      1487,
+      1769,
+      2052
+    ],
+    "rowTops": [
+      214,
+      463,
+      712
+    ],
+    "completeRows": [
+      0,
+      1,
+      2
+    ],
+    "completeFrameCount": 18,
+    "partialRow": {
+      "top": 961,
+      "visibleBottom": 1086,
+      "frameBottom": 1169
+    }
+  },
+  "ampGroundTruth": {
+    "1": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "5": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        5
+      ]
+    ]
+  }
+}

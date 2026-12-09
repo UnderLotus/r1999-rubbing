@@ -1,0 +1,57 @@
+{
+  "excludedCharacters": [
+    {
+      "baseId": "3029",
+      "reason": "Discarded CN beta character (Schneider), not playable Future Sight content"
+    }
+  ],
+  "excludedPsychubes": [
+    {
+      "id": "1000",
+      "reason": "Gluttony is an upgrade material, not a display psychube"
+    },
+    {
+      "id": "1001",
+      "reason": "Greed is an upgrade material, not a display psychube"
+    }
+  ],
+  "preservedCharacterAssets": [
+    {
+      "id": "312503",
+      "reason": "CN headicon_small/312503.png is a story-expression avatar, so sync must preserve the reviewed garment icon"
+    }
+  ],
+  "characterCapabilities": [
+    {
+      "baseId": "3149",
+      "psychubeSlots": 2,
+      "exclusivePsychubeIds": [
+        "1571",
+        "1572"
+      ],
+      "reason": "The Twins automatically equips the paired psychube"
+    }
+  ],
+  "ignoredCnSkinStubs": [
+    {
+      "id": "300304",
+      "reason": "CN package reserves this variant ID as an empty stub without garment content (Druvis III)"
+    },
+    {
+      "id": "302302",
+      "reason": "CN package reserves this variant ID as an empty stub without garment content (Sonetto)"
+    },
+    {
+      "id": "302511",
+      "reason": "CN package reserves this variant ID as an empty stub without garment content (Regulus)"
+    },
+    {
+      "id": "302811",
+      "reason": "CN package reserves this variant ID as an empty stub without garment content (APPLe)"
+    },
+    {
+      "id": "303402",
+      "reason": "CN package reserves this variant ID as an empty stub without garment content (aliEn T)"
+    }
+  ]
+}

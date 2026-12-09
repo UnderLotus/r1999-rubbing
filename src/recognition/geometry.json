@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "frozen": false,
+  "unit": "card-width",
+  "unitDoc": {
+    "x": "卡寬比例（0 = 卡框左緣，1 = 卡框右緣）",
+    "yFromBottom": "距卡框底緣的卡寬倍數（0 = 卡框底緣，向上為正）",
+    "yFromTop": "距卡框頂緣的卡寬倍數（僅心相 ampRoi 使用）",
+    "rationale": "卡框 h/w 隨使用者裝置、解析度、縮放與截圖裁切而異，不是遊戲 UI 的不變量（故 geometry.json 不帶任何版型 aspect 常數）；以卡框比例表達的 ROI 無法跨裝置通用，實測 overlay 版面錨定卡框底部且隨卡寬等比縮放，故以卡寬單位表達。"
+  },
+  "measuredFrom": {
+    "split": "calibration 子集（分票計畫附錄 A7）",
+    "calibrationSamples": [
+      "char/mobile_tw/IMG_6667.HEIC", "char/mobile_tw/IMG_6668.HEIC", "char/mobile_tw/IMG_6669.HEIC",
+      "char/mobile_tw/IMG_6670.HEIC", "char/mobile_tw/IMG_6671.HEIC", "char/mobile_tw/IMG_6672.HEIC",
+      "char/mobile_tw/IMG_6673.HEIC", "char/mobile_tw/IMG_6674.HEIC", "char/mobile_tw/IMG_6675.HEIC",
+      "char/pad_tw/IMG_6679.JPG", "char/pad_tw/IMG_6680.JPG", "char/pad_tw/IMG_6681.JPG",
+      "char/pad_tw/IMG_6682.JPG", "char/pad_tw/IMG_6683.JPG", "char/pad_tw/IMG_6684.JPG",
+      "char/pc_cn/image.png", "char/en/2026-09-16 15.19.46.png",
+      "char/jp/1999_2026_09_15_20_38_52.PNG", "char/jp/1999_2026_09_15_20_39_01.PNG",
+      "char/kr/IMG_2694.png", "char/kr/IMG_2695.png", "psy/IMG_6690.HEIC"
+    ],
+    "heldOutSamples": [
+      "char/mobile_tw/IMG_6685.HEIC", "char/pad_tw/IMG_6685.JPG", "char/pad_tw/IMG_6686.JPG",
+      "char/pad_tw/IMG_6687.JPG", "char/pad_tw/IMG_6688.JPG", "char/pad_tw/IMG_6689.JPG",
+      "char/pc_cn/image1.png", "char/en/IMG_3839.png", "char/en/IMG_3840.png",
+      "char/en/2026-09-16 15.20.04.png", "char/jp/IMG_8753.PNG"
+    ],
+    "scripts": [
+      "scripts/measure/measure-grid.ts", "scripts/measure/anchor.ts", "scripts/measure/portray.ts",
+      "scripts/measure/amp.ts", "scripts/measure/amp-templates.ts", "scripts/measure/run-heldout.ts",
+      "scripts/measure/run-fixtures.ts"
+    ],
+    "command": "npm run calibrate:geometry（見 package.json）"
+  },
+  "character": {
+    "anchorClusterToleranceCardWidth": 0.05,
+    "anchorClusterToleranceYCardWidth": 0.02,
+    "anchorClusterToleranceDoc": "Historical OCR-anchor calibration retained for diagnostics only; the production ticket09 locator does not consume OCR anchors.",
+    "anchor": {
+      "xCenterRatio": 0.51,
+      "xTolerance": 0.02,
+      "widthRatio": 0.25,
+      "yBotWU": 0.335,
+      "heightWU": 0.089
+    },
+    "anchorDoc": "Historical Lv-text measurements retained for diagnostics; production ticket09 derives the lattice from raster luminance structure and does not use this anchor.",
+    "grid": {
+      "columns": 6,
+      "cardWidthPitchRatio": 0.84,
+      "cardHeightRowPitchRatio": 0.91,
+      "rowGapCardHeightRatio": 0.093
+    },
+    "locator": {
+      "backgroundQuantile": 0.15,
+      "foregroundQuantile": 0.85,
+      "columnProfileSmoothImageRatio": 0.003,
+      "columnMinCardWidthImageRatio": 0.07,
+      "columnMaxCardWidthImageRatio": 0.16,
+      "columnMaxCardWidthCountRatio": 5.5,
+      "columnSearchStepImageRatio": 0.002,
+      "columnPitchRatioSearchRange": 0.005,
+      "columnPitchRatioSearchStep": 0.001,
+      "columnMinVisibleCardCount": 4.5,
+      "columnMinVisibleCardRatio": 0.75,
+      "columnMinContrast": 0.1,
+      "columnEdgeGradientWeight": 0.50,
+      "rowProfileSmoothCardWidthRatio": 0.008,
+      "bottomEdgeSampleInsetCardWidthRatio": 0.20,
+      "bottomEdgeSharpTransitionRatio": 0.10,
+      "rowBoundaryRefineRadiusCardWidthRatio": 0.04,
+      "rowMinLengthCardWidthRatio": 0.05,
+      "rowMergeGapCardWidthRatio": 0.15,
+      "rowThresholdFractions": [0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+      "rowGapMinCardWidthRatio": 0.03,
+      "rowGapHeightMinLongestRatio": 0.9,
+      "rowGapHeightMaxLongestRatio": 1.35,
+      "rowTrustedBottomVisibleRatio": 0.96,
+      "rowAlignmentToleranceCardHeightRatio": 0.12,
+      "rowPhaseCorrectionMinCardWidthRatio": 0.015,
+      "rowPhaseCorrectionMaxCardWidthRatio": 0.025,
+      "rowPhaseMaxTrailingDropRatio": 0.23,
+      "rowPhaseRiseBlend": 0.25,
+      "rowScoreLongestRatio": 0.05,
+      "rowScoreMaxLongest": 0.4,
+      "rowScoreExtraRowPenalty": 0.04
+    },
+    "locatorDoc": "Production ticket09 raster structure-grid parameters. Ratios are calibrated against the 32-image EN/TW/JP/KR/CN regression set and the committed 168-frame C2a truth (including the 66-frame baseline); no OCR anchor, edge projection, badge NCC, HOG, or model fallback is permitted. columnMinVisibleCardRatio rejects fits with substantially clipped horizontal columns using a dimensionless per-column visibility check; columnEdgeGradientWeight adds a dimensionless six-column boundary-consistency term to the card-vs-gap objective; columnPitchRatioSearchRange and columnPitchRatioSearchStep refine the calibrated card/pitch center from each raster without a device branch; rowProfileSmoothCardWidthRatio and rowBoundaryRefineRadiusCardWidthRatio separate row-period estimation from trusted-bottom placement; bottomEdgeSampleInsetCardWidthRatio samples the central 60% of each card so cross-column bottom-edge gradients are not dominated by side artwork or card borders; bottomEdgeSharpTransitionRatio gates background crossing to a single-step drawn edge; rowPhaseCorrectionMinCardWidthRatio, rowPhaseCorrectionMaxCardWidthRatio, rowPhaseMaxTrailingDropRatio, and rowPhaseRiseBlend let a repeated raster row period resolve only a meaningful broad decorative falloff using the same raster's rising edge; rowTrustedBottomVisibleRatio controls whether a visible row bottom is retained or the full WU origin is projected from the row period.",
+    "roi": {
+      "insight": { "x": 0.36, "w": 0.27, "yFromBottom": 0.48, "h": 0.21 },
+      "level": { "x": 0.381, "w": 0.254, "yFromBottom": 0.334, "h": 0.091 },
+      "name": { "x": 0.24, "w": 0.54, "yFromBottom": 0.15, "h": 0.15 },
+      "portray": { "x": 0.105, "w": 0.775, "yFromBottom": 0.028, "h": 0.034 },
+      "characterArea": { "x": 0.12, "w": 0.76, "yFromBottom": 1.46, "h": 0.40 }
+    },
+    "roiDoc": "五個量測 ROI 皆為卡框內區域、WU 語意，量測自底緣完整列（overlay 完整；切底列的 overlay 被列表視窗下緣壓縮，不得作為幾何證據，見 notes）。四個核心 ROI 為 insight（洞悉 glyph）、level（Lv. 文字帶）、name（角色名文字帶）、portray（塑造五段帶；段距 0.157 卡寬、段寬 0.14 卡寬），characterArea 為可選人物／skin ROI，即 skin matching 實際比對的頭臉核心區（對應 Fleet 方形頭像），不含卡片頂端的髮頂／帽緣。level 與舊 character.anchor 同值（實測 mobile 0.334/0.091、pc 0.334/0.091，三裝置一致）；anchor 僅保留作歷史量測，票09／21的核心 observation 只以四核心 ROI為準，characterArea 只影響 skin。characterArea 量測自 mobile 完整卡（下巴 1.48 WU、眉上緣 1.86 WU），並以行動裝置切頭列（可見 1.937 WU；臉部完整可見）與 PC 切頭列（人物頭部被裁、可見 1.510 WU）交叉驗證兩端：前者可用、後者不可用。量測腳本：scripts/measure/measure-roi-extras.ts。"
+  },
+  "psychube": {
+    "grid": {
+      "columns": 6,
+      "rowsHint": 4,
+      "rowsHintDoc": "僅為提示值：可見列數隨截圖捲動位置變動，不得視為固定常數（本樣本可見 4 列，末列被裁）。",
+      "cardWidthPitchRatio": 0.717,
+      "cardHeightRowPitchRatio": 0.835,
+      "cardAspectWidthHeight": 0.971,
+      "originX": 0.244,
+      "originDoc": "originX 為首欄左緣的圖寬比例（psy 樣本 640/2622）；originY 隨捲動變動，不用常數，改以卡框自身幾何（含 Lv 帶的完整卡框）定位。"
+    },
+    "locator": {
+      "columnProfileTopImageRatio": 0.12,
+      "backgroundQuantile": 0.20,
+      "foregroundQuantile": 0.80,
+      "columnThresholdFraction": 0.45,
+      "columnRunMaxGapImageRatio": 0.006,
+      "columnRunMinLengthImageRatio": 0.01,
+      "fullRunMinWidthRatio": 0.70,
+      "pitchMinCardWidthRatio": 1.15,
+      "pitchMaxCardWidthRatio": 1.70,
+      "minPitchSamples": 3,
+      "maxPitchSpreadCardWidthRatio": 0.03,
+      "supportRunMinWidthRatio": 0.45,
+      "supportAlignmentCardWidthRatio": 0.25,
+      "columnEdgeGradientQuantile": 0.75,
+      "columnEdgeGradientFraction": 0.35,
+      "columnPhaseSearchCardWidthRatio": 0.35,
+      "boundaryInsetLeftCardWidthRatio": 0.04,
+      "boundaryInsetRightCardWidthRatio": 0.96,
+      "topGradientMin": 15,
+      "topGradientQuantile": 0.75,
+      "topGradientFraction": 0.40,
+      "topRefineMin": 2,
+      "topRefinePeakFraction": 0.10,
+      "topLookAheadCardHeightRatio": 0.16,
+      "topLuminanceDeltaMin": 4,
+      "boundaryDedupeCardWidthRatio": 0.01,
+      "rowPitchToleranceRatio": 0.20,
+      "rowPitchMinToleranceCardHeightRatio": 0.04,
+      "bottomSearchStartCardHeightRatio": 0.82,
+      "bottomSearchEndCardHeightRatio": 1.08,
+      "bottomGradientMin": 18,
+      "bottomGradientQuantile": 0.75,
+      "bottomGradientFraction": 0.35,
+      "frameEdgeInsetImageRatio": 0.001
+    },
+    "locatorDoc": "心相 grid locator 的所有判定門檻。基線以官方心相校準樣本衍生 PNG（2622×1206）及 94 組四向／複合裁切 probes 校準：完整框位置容差 4px、原圖 18 張、partial card 零輸出且完整卡不漏。比值以影像、卡寬、卡高或 pitch 表達；亮度／梯度門檻為 8-bit grayscale。此為票 17 基線，票 27 held-out 回測後才 frozen。",
+    "ampRoi": { "x": 0.05, "w": 0.12, "yFromTop": 0.10, "h": 0.20 },
+    "ampRoiDoc": "增幅數字 ROI，相對心相卡框左上角（x 以卡寬為單位、yFromTop 自卡框頂緣的卡寬倍數）。實測數字 bbox：x 0.064–0.143、yFromTop 0.126–0.275（卡框比例 0.971，取 20 張卡的 1 與 5 實例）。模板抽取時的搜尋窗另為 x 0–0.19 卡寬、y 0.05–0.32 卡高（見 scripts/measure/amp.ts）。"
+  },
+  "portrayLuminanceThreshold": 5,
+  "portrayLuminanceThresholdDoc": "ΔL = L_segment − L_background（0–255 灰階）。實測（三裝置底緣完整列；PC 第二列底緣被裁切，不得作為塑造亮度樣本）：active ΔL +47…+105、inactive −38…−65；取 5 使暗樣本（jp/en，亮段僅 +25…+45）仍判為 active。基線值，票 27 以 extractors 回測後凍結。",
+  "thresholds": { "reliable": 0.75, "margin": 0.05 },
+  "ampTemplates": {
+    "format": { "width": 24, "height": 32, "mode": "binary", "align": "ROI → 二值化 → 最大連通元件 → 等比縮放至高度 32 並置中" },
+    "digits": {
+      "1": { "provenance": "cropped", "instances": 2 },
+      "2": { "provenance": "synthesized", "font": "Verdana", "validatedByRealSamples": false },
+      "3": { "provenance": "synthesized", "font": "Verdana", "validatedByRealSamples": false },
+      "4": { "provenance": "synthesized", "font": "Verdana", "validatedByRealSamples": false },
+      "5": { "provenance": "cropped", "instances": 8 }
+    },
+    "validation": {
+      "realTemplateDiscrimination": { "instances": 9, "correct": 9, "minMargin": 0.0924 },
+      "bestFont": { "font": "Verdana", "correct": 9, "minMargin": 0.1784, "similarity1": 0.9115, "similarity5": 0.819 },
+      "runnerUp": [
+        { "font": "Georgia", "correct": 9, "minMargin": 0.1992 },
+        { "font": "Menlo", "correct": 9, "minMargin": 0.181 },
+        { "font": "Tahoma", "correct": 9, "minMargin": 0.1289 }
+      ],
+      "method": "以系統字體渲染 1 與 5，經同一前處理（二值化 → 高度 32 置中）後與真實模板做附錄 A3 多尺度 normalized L1；以「真實實例對模板集的 1-vs-5 判別正確數與最小邊際」為準。合成字體在 9/9 判別下邊際 0.178（真實模板自身 0.092），達同級以上，故 2/3/4 以該字體合成並標記 provenance=synthesized。",
+      "caveat": "2/3/4 無真實樣本可驗證（唯一心相樣本只得 1 與 5）；票 19 仍須保留 OCR fallback，票 27 於取得含 2/3/4 的截圖後改為 cropped。",
+      "generationGate": "合成模板僅在字體通過閘門後寫出：以該字體渲染 1/5 對真實實例做判別，須全數正確且最小邊際 ≥ max(0.10, 真實模板自身邊際 × 0.8)。閘門於 scripts/measure/amp-validation.ts 實作，run-amp-write.ts 先驗證後寫檔，未通過即非零退出且不寫出任何模板（negative test: Impact 8/9 → exit 1）。"
+    }
+  },
+    "cardFrameDerivation": "卡框定位一律 per-image 自適應，不使用任何先驗 aspect／完整卡高常數（本檔不含版型卡高表）：以工作影像的亮度結構擬合固定六欄 lattice 與列週期（cardWidthPitchRatio／cardHeightRowPitchRatio／rowGapCardHeightRatio 作結構比例），不依 OCR、edge projection、badge NCC 或其他淘汰定位器。框可超出影像；票 21 再與 runtime viewport 取交集並判定四個核心 ROI 與可選人物區可見性。完整性不放進 CardFrame。各樣本的卡高與 h/w 觀測值僅登錄於 docs/geometry-calibration-report.md 的樣本觀測記錄（僅供參考，非校準參數）。",
+  "notes": [
+    "所有數值來自 calibration 子集量測（附錄 A7），held-out 未參與校準，只用於泛化評估。",
+    "已廢止歷史語意（票 08b 修訂，保留供 fixtures／量測稽核）：歷史角色卡 complete 曾表示四個核心 ROI 加可選 characterArea 五個量測區皆完整落在截圖的實際可見列表範圍內；此規則不再是 runtime contract。現行語意：票09只輸出候選框、不判 complete；票21以四個核心 ROI 決定核心 observation，characterArea只影響 skin。物理頂緣／底緣、屬性徽章與底緣描邊亮帶僅供框頂定位與診斷，不單獨決定完整性——歷史「切頭但五區齊備」（行動裝置切頭列：髮頂被裁、臉與文字皆完整可見）為 complete=true，「切頭且中央人物區被裁」（PC 首列：人物頭部被裁）為 complete=false，「切底且塑造條被裁」（PC 第二列）亦為 false。洞悉 0 無 glyph、塑造 0 全暗、ROI 內容辨識失敗皆不等於 ROI 缺失。兩緣地標的實測值仍登錄於 fixtures 的 measurement 供稽核（topEdgePresent／borderBandDelta）。（舊語意的兩緣指標保留供診斷：頂緣指標＝貼齊卡框頂緣的屬性徽章色塊（有號判準：階梯須比面板背景亮，且該邊界在中央窗不得是「背景→明亮畫作」的跨越；scripts/measure/card-edges.ts checkTopEdge）；底緣指標＝卡片底緣描邊亮帶（相對上方面板亮度差 ≥ 30；checkBottomEdge）。兩緣皆為繪製元素判準，與錨點是否測得及可見高度無關：頂緣缺失即 top-truncated、底緣缺失即 bottom-truncated。面板背景位準取欄間隙量測（卡片之間的 gutter 在任何 y 都是面板背景，與列偵測精度無關）；列間隙取樣會因列範圍低估而落進卡片本身（行動裝置樣本實測 mean 71.8／sd 57.3，欄間隙為 36／sd 6）。fixture 的 groundTruth 另登錄人工目視的徽章有無（topBadge）交叉核對。",
+    "徽章字形自動判別已評估並否決（票 08）：顏色/紋理統計無法在 12 個已人工標註列上分離真徽章與畫作——切頭列的白布料畫作區比真徽章更平坦更亮（pc 切頭列 flat3 0.89 / white 0.79 vs 完整列 0.80 / 0.06；mobile 切頭列 flat 0.69 vs 完整列 0.54）。故僅採「貼齊頂緣的色塊階梯」結構特徵，並以人工目視標註為 fixture 權威來源。",
+    "PC 樣本兩列皆為殘卡（使用者人工校準後兩次修正）：首列（可見 y 253–930）top-truncated——無屬性徽章、無鎖頭、人物頭部被裁（列表視窗上緣遮切），可見高度 678px 曾被誤作完整卡高（aspect 1.510）；第二列（卡框頂端 y 1015、內容終止於硬裁切線 y≈2024）bottom-truncated——徽章與頭部完整，但英文名副標被水平切斷、塑造帶與圓角底緣不可見，可見高度 1010px 曾被誤作完整卡高（aspect 2.249）。第二列同時是「錨點測得 ≠ 底緣完整」的反例：6/6 錨點全數測得（Lv. 文字帶在裁切線之上）。cutBottomEdge 判定依據：底緣描邊亮帶（相對上方面板的亮度差：完整卡 +51…+94、被裁切列 −25…+11）。",
+    "兩緣判準皆為**繪製元素**（頂緣＝屬性徽章亮塊、底緣＝卡片描邊亮帶），不使用先驗卡高，也不以錨點推論：錨點（Lv. 文字帶）測得只證明文字帶可見——列表視窗裁切線可落在文字帶之下、塑造帶之上（pc 第二列即此例，6/6 錨點仍測得）。已廢止歷史語意（票09／21曾以五區 ROI 齊備描述完整性）；現行票09不判 complete，票21以四個核心 ROI 決定核心 observation，characterArea只影響 skin；兩緣地標只用於框頂定位與診斷。",
+    "頂緣鑑別：徽章亮塊必須比面板背景亮（有號判準），且該邊界在中央窗（25–75% 卡寬）不得是「背景→明亮畫作」的跨越（實測裁切線 +16…+145、卡片頂緣 −2…+1）——否則即為切頭列。",
+    "舊 OCR anchor 選帶與 Lv. 文字帶推框實驗不進 production；票09只使用 bounded raster 的結構 grid，票21再處理 ROI 可見性。",
+    "rowGapCardHeightRatio 在 held-out 樣本不穩定（部分樣本列偵測會把卡片切成圖區/overlay 兩段）；production ticket09 以亮度結構列週期與欄 lattice 聯合擬合，此值僅作結構比例先驗。"
+  ]
+}

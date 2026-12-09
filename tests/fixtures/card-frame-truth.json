@@ -1,0 +1,5436 @@
+{
+  "version": 2,
+  "coordinateSpace": "source-image-pixels",
+  "roiUnit": "card-width-units",
+  "rules": {
+    "fullFrameProvenance": [
+      "manual",
+      "derived",
+      "unresolved"
+    ],
+    "visibleFrame": "visible card intersection with annotated evaluation viewport; never from production output",
+    "matcher": "candidate/truth visible intersections are one-to-one matched only when IoU>=0.8, visible ROI coverage>=0.9 for independently annotated true ROIs, false ROIs are N/A, unknown ROIs remain unverified, and candidate ROI does not intersect any other truth card",
+    "roiProvenance": "Every row carries per-ROI provenance and source-raster evidence; semanticRoiTruth is manual source-pixel truth for clipped rows with unresolved full geometry (including PC and JP rows) and is never generated from production candidates."
+  },
+  "samples": [
+    {
+      "id": "mobile-IMG_6667",
+      "source": "docs/demo_photo/char/mobile_tw/IMG_6667.HEIC",
+      "sourceImage": {
+        "w": 2622,
+        "h": 1206
+      },
+      "viewport": {
+        "x": 0,
+        "y": 149,
+        "w": 2622,
+        "h": 983
+      },
+      "truthSource": "manual geometry fixtures; bottom row full frame derived from same-image complete-card height",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 149,
+            "w": 2622,
+            "h": 983
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 444.953,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 444.953,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 744.91,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 744.91,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1044.08,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 1044.08,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1342.988,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 1342.988,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1641.896,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 1641.896,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1942.115,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrame": {
+                "x": 1942.115,
+                "y": 148.941,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 148.941,
+                "bottom": 742.8960000000001
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core ROIs and the optional character face area are fully visible in this row."
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 149,
+            "w": 2622,
+            "h": 983
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 444.953,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 444.953,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 744.91,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 744.91,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1044.08,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 1044.08,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1342.988,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 1342.988,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1641.896,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 1641.896,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1942.115,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 341.057
+              },
+              "fullFrame": {
+                "x": 1942.115,
+                "y": 791.015,
+                "w": 251.974,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 791.015
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms the listed overlay ROIs are absent where the lower viewport crop cuts them off; the optional character area remains visible where marked true."
+        }
+      ]
+    },
+    {
+      "id": "mobile-IMG_6668",
+      "source": "docs/demo_photo/char/mobile_tw/IMG_6668.HEIC",
+      "sourceImage": {
+        "w": 2622,
+        "h": 1206
+      },
+      "viewport": {
+        "x": 0,
+        "y": 149,
+        "w": 2622,
+        "h": 982
+      },
+      "truthSource": "manual geometry fixture; full origins derived from same-device complete-card height",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 149,
+            "w": 2622,
+            "h": 982
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 444.953,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 444.953,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 744.91,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 744.91,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1044.08,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 1044.08,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1342.988,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 1342.988,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1641.896,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 1641.896,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1942.115,
+                "y": 148.941,
+                "w": 250.925,
+                "h": 486.018
+              },
+              "fullFrame": {
+                "x": 1942.115,
+                "y": 41.003999999999905,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 634.959
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms the four core ROIs and optional character face area are fully visible despite the physical top crop."
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 149,
+            "w": 2622,
+            "h": 982
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 444.953,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 444.953,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 744.91,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 744.91,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1044.08,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 1044.08,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1342.988,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 1342.988,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1641.896,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 1641.896,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1942.115,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 448.994
+              },
+              "fullFrame": {
+                "x": 1942.115,
+                "y": 681.993,
+                "w": 250.925,
+                "h": 593.955
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 681.993
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms the listed overlay ROIs are absent where the lower viewport crop cuts them off; the optional character area remains visible where marked true."
+        }
+      ]
+    },
+    {
+      "id": "pad-IMG_6679",
+      "source": "docs/demo_photo/char/pad_tw/IMG_6679.JPG",
+      "sourceImage": {
+        "w": 960,
+        "h": 666
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 410
+      },
+      "truthSource": "manual geometry fixture; evaluation viewport ends before unannotated residual row",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 960,
+            "h": 410
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 91.968,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 91.968,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 225.984,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 225.984,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 360,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 360,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 494.016,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 494.016,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 628.032,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 628.032,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 761.952,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrame": {
+                "x": 761.952,
+                "y": 133.999,
+                "w": 112.992,
+                "h": 262.004
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 133.999,
+                "bottom": 396.00300000000004
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core ROIs and the optional character face area are fully visible in this row."
+        }
+      ]
+    },
+    {
+      "id": "pc-IMG",
+      "source": "docs/demo_photo/char/pc_cn/image.png",
+      "sourceImage": {
+        "w": 3840,
+        "h": 2160
+      },
+      "viewport": {
+        "x": 0,
+        "y": 253,
+        "w": 3840,
+        "h": 1771
+      },
+      "truthSource": "manual fixture/report; partial PC full origins intentionally unresolved",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": false
+          },
+          "viewport": {
+            "x": 0,
+            "y": 253,
+            "w": 3840,
+            "h": 1771
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 370.176,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 905.856,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1441.92,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1977.984,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 2514.048,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 3050.112,
+                "y": 252.936,
+                "w": 448.896,
+                "h": 678.024
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 930.96
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original PC raster confirms insight, level, and name are fully visible; the character head/face region is clipped by the viewport top. The full card bottom is unresolved and is not used for these semantic rectangles.",
+          "semanticRoiTruth": {
+            "insight": [
+              {
+                "x": 531.77856,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 1067.45856,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 1603.52256,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 2139.5865599999997,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 2675.6505599999996,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 3211.71456,
+                "y": 621.2217600000001,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              }
+            ],
+            "level": [
+              {
+                "x": 541.205376,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 1076.885376,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 1612.949376,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 2149.013376,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 2685.0773759999997,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 3221.141376,
+                "y": 740.1792,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              }
+            ],
+            "name": [
+              {
+                "x": 477.91103999999996,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 1013.59104,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 1549.65504,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 2085.71904,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 2621.78304,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 3157.84704,
+                "y": 796.2912,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              }
+            ],
+            "portray": [
+              {
+                "x": 417.31007999999997,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              },
+              {
+                "x": 952.99008,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              },
+              {
+                "x": 1489.05408,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              },
+              {
+                "x": 2025.11808,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              },
+              {
+                "x": 2561.1820799999996,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              },
+              {
+                "x": 3097.24608,
+                "y": 903.128448,
+                "w": 347.8944,
+                "h": 15.262464000000001
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels"
+          }
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": false,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 253,
+            "w": 3840,
+            "h": 1771
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 370.176,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 905.856,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1441.92,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1977.984,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 2514.048,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 3050.112,
+                "y": 1016.064,
+                "w": 448.896,
+                "h": 1008.936
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 1016.064
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original PC raster confirms insight, level, name, and the character face/head are visible above the hard viewport cut; the portrayal strip is not visible. The full card bottom remains unresolved.",
+          "semanticRoiTruth": {
+            "insight": [
+              {
+                "x": 531.77856,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 1067.45856,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 1603.52256,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 2139.5865599999997,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 2675.6505599999996,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              },
+              {
+                "x": 3211.71456,
+                "y": 1800.26176,
+                "w": 121.20192000000002,
+                "h": 94.26816
+              }
+            ],
+            "level": [
+              {
+                "x": 541.205376,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 1076.885376,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 1612.949376,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 2149.013376,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 2685.0773759999997,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              },
+              {
+                "x": 3221.141376,
+                "y": 1919.2192,
+                "w": 114.01958400000001,
+                "h": 40.849536
+              }
+            ],
+            "name": [
+              {
+                "x": 477.91103999999996,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 1013.59104,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 1549.65504,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 2085.71904,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 2621.78304,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              },
+              {
+                "x": 3157.84704,
+                "y": 1975.3312,
+                "w": 242.40384000000003,
+                "h": 67.3344
+              }
+            ],
+            "characterArea": [
+              {
+                "x": 424.04352,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              },
+              {
+                "x": 959.72352,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              },
+              {
+                "x": 1495.78752,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              },
+              {
+                "x": 2031.85152,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              },
+              {
+                "x": 2567.9155199999996,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              },
+              {
+                "x": 3103.97952,
+                "y": 1275.0534400000001,
+                "w": 341.16096,
+                "h": 179.5584
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-IMG_3840",
+      "source": "docs/demo_photo/char/en/IMG_3840.png",
+      "sourceImage": {
+        "w": 2532,
+        "h": 1170
+      },
+      "viewport": {
+        "x": 0,
+        "y": 137,
+        "w": 2532,
+        "h": 960
+      },
+      "truthSource": "Independent original-raster annotation: six-column panel edges measured from source-pixel transitions; viewport corrected to the visible list region y=137..1097, excluding top UI/background and the bottom toolbar occlusion.",
+      "rows": [
+        {
+          "row": -1,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": true,
+            "characterArea": false
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Independent source-raster audit: the true residual card strip is y=137..182 only. Insight and level are above the strip; the name band only partially intersects it and is not fully visible; portray is fully visible at approximately y=167..175; characterArea is outside the strip.",
+          "viewport": {
+            "x": 0,
+            "y": 137,
+            "w": 2532,
+            "h": 960
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 427,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 427,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 718,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 718,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1009,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 1009,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1300,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 1300,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1591,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 1591,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1882,
+                "y": 137,
+                "w": 246,
+                "h": 45
+              },
+              "fullFrame": {
+                "x": 1882,
+                "y": -385,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 182
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/en/IMG_3840.png",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "residual-panel-top-edge",
+                "y": 137
+              },
+              {
+                "label": "residual-panel-bottom-edge",
+                "y": 182
+              },
+              {
+                "label": "same-image-complete-row-top-edge",
+                "y": 238
+              },
+              {
+                "label": "same-image-complete-card-height",
+                "value": 567
+              }
+            ],
+            "formula": "fullFrame={y:182-567=-385,h:567}; visibleFrame=intersection(fullFrame,viewport[y=137..1097])={x:columnX,y=137,w=246,h=182-137=45}."
+          }
+        },
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 137,
+            "w": 2532,
+            "h": 960
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 427,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 427,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 718,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 718,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1009,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 1009,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1300,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 1300,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1591,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 1591,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1882,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrame": {
+                "x": 1882,
+                "y": 238,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 238,
+                "bottom": 805
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core ROIs and the optional character face area are fully visible in this row."
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Independent source-raster audit: row-1 card panels start at y=860 and end at the bottom-toolbar occlusion boundary y=1097; the four core overlay ROIs lie below that cut while characterArea remains visible above it.",
+          "viewport": {
+            "x": 0,
+            "y": 137,
+            "w": 2532,
+            "h": 960
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 427,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 427,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 718,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 718,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1009,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 1009,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1300,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 1300,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1591,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 1591,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1882,
+                "y": 860,
+                "w": 246,
+                "h": 237
+              },
+              "fullFrame": {
+                "x": 1882,
+                "y": 860,
+                "w": 246,
+                "h": 567
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 860
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/en/IMG_3840.png",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-panel-top-edge",
+                "y": 860
+              },
+              {
+                "label": "list-viewport-bottom-edge",
+                "y": 1097
+              },
+              {
+                "label": "same-image-complete-card-height",
+                "value": 567
+              }
+            ],
+            "formula": "visibleFrame=intersection(fullFrame={x:columnX,y=860,w=246,h=567},viewport[y=137..1097])={x:columnX,y=860,w:246,h=1097-860=237}."
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/en/IMG_3840.png",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "list-viewport-top-edge",
+            "y": 137,
+            "note": "All six top residual gold panel strips begin after the top UI/background transition."
+          },
+          {
+            "label": "top-residual-panel-bottom-edge",
+            "y": 182,
+            "note": "All six residual panel strips terminate at the shared source-raster edge."
+          },
+          {
+            "label": "list-viewport-bottom-edge",
+            "y": 1097,
+            "note": "The row-1 card raster is replaced by the bottom toolbar/background at this boundary."
+          }
+        ],
+        "formula": "viewport={x:0,y=137,w=2532,h=1097-137}; visibleFrame=source-raster card panel ∩ viewport; pixels above y=137 and at/after y=1097 are not card truth."
+      }
+    },
+    {
+      "id": "jp-IMG_8753",
+      "source": "docs/demo_photo/char/jp/IMG_8753.PNG",
+      "sourceImage": {
+        "w": 2556,
+        "h": 1179
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 2556,
+        "h": 1105
+      },
+      "truthSource": "Independent original-raster annotation: six-column panel edges measured from source-pixel transitions; bottom residual visible intersection corrected to stop at the bottom-toolbar boundary y=1105.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2556,
+            "h": 1105
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 432,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 432,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 724,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 724,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1017,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 1017,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1310,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 1310,
+                "y": 152,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1602,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 1602,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1895,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrame": {
+                "x": 1895,
+                "y": 152,
+                "w": 245,
+                "h": 570
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 152,
+                "bottom": 722
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core ROIs and the optional character face area are fully visible in this row."
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列只保留人物頭臉與上方畫作；原圖下緣在洞悉／等級／名字／塑造 overlay 之前截斷，四個核心 ROI 均 false。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2556,
+            "h": 1105
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 432,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 432,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 724,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 724,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1017,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 1017,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1310,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 1310,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1602,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 1602,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1895,
+                "y": 782,
+                "w": 246,
+                "h": 323
+              },
+              "fullFrame": {
+                "x": 1895,
+                "y": 782,
+                "w": 246,
+                "h": 570
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 782
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/jp/IMG_8753.PNG",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-panel-top-edge",
+                "y": 782
+              },
+              {
+                "label": "list-viewport-bottom-edge",
+                "y": 1105
+              },
+              {
+                "label": "same-image-complete-card-height",
+                "value": 570
+              }
+            ],
+            "formula": "visibleFrame=intersection(fullFrame={y=782,h=570},viewport[y=0..1105])={y=782,h=1105-782=323}."
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/jp/IMG_8753.PNG",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "row-0-panel-top-edge",
+            "y": 152
+          },
+          {
+            "label": "row-0-panel-bottom-edge",
+            "y": 722
+          },
+          {
+            "label": "row-1-panel-top-edge",
+            "y": 782
+          },
+          {
+            "label": "list-viewport-bottom-edge",
+            "y": 1105,
+            "note": "At y=1105 the card-to-toolbar/background transition begins; y>=1105 is excluded from visible card truth."
+          }
+        ],
+        "formula": "viewport={x:0,y=0,w=2556,h=1105}; row-1 visibleFrame=source-raster panel ∩ viewport={y=782,h=1105-782=323}."
+      }
+    },
+    {
+      "id": "kr-IMG_2694",
+      "source": "docs/demo_photo/char/kr/IMG_2694.png",
+      "sourceImage": {
+        "w": 1600,
+        "h": 736
+      },
+      "viewport": {
+        "x": 0,
+        "y": 86,
+        "w": 1600,
+        "h": 571
+      },
+      "truthSource": "historical quality fixture; old negativeFrames promoted to top residual candidates; row0 full top derived from row1 height and visible gap",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": false
+          },
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "w": 1600,
+            "h": 571
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 272,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 272,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 454,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 454,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 637,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 637,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 820,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 820,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1002,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 1002,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1185,
+                "y": 86,
+                "w": 154,
+                "h": 179
+              },
+              "fullFrame": {
+                "x": 1185,
+                "y": -93,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 265
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core overlay ROIs are visible below the top crop; the character face/head area is not fully visible."
+        },
+        {
+          "row": 1,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "w": 1600,
+            "h": 571
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 272,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 272,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 454,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 454,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 637,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 637,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 820,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 820,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1002,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 1002,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1185,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 1185,
+                "y": 299,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 299,
+                "bottom": 657
+              }
+            }
+          ],
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Manual review of the original source raster confirms all four core ROIs and the optional character face area are fully visible in this row."
+        }
+      ]
+    },
+    {
+      "id": "en-2026-09-16-151946",
+      "source": "docs/demo_photo/char/en/2026-09-16 15.19.46.png",
+      "sourceImage": {
+        "w": 1774,
+        "h": 1000
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 1774,
+        "h": 995
+      },
+      "truthSource": "Independent original-raster annotation: six-column card edges measured from source-pixel luminance/boundary evidence; bottom residual visible intersection corrected to the source card-to-bottom-edge boundary y=995.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "原圖逐欄可見屬性徽章、洞悉 glyph、Lv. 文字帶、英文名、塑造條與人物臉部；底緣圓角描邊完整。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 1774,
+            "h": 995
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 43,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 43,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 336,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 336,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 630,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 630,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 923,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 923,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1217,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 1217,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1511,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrame": {
+                "x": 1511,
+                "y": 35,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 35,
+                "bottom": 610
+              }
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列原圖可見徽章與人物頭臉，但列表／影像下緣止於人物區；洞悉與四個底部 overlay ROI 均在裁切線下，未宣稱可見。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 1774,
+            "h": 995
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 43,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 43,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 336,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 336,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 630,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 630,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 923,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 923,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1217,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 1217,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1511,
+                "y": 665,
+                "w": 247,
+                "h": 330
+              },
+              "fullFrame": {
+                "x": 1511,
+                "y": 665,
+                "w": 247,
+                "h": 575
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 665
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/en/2026-09-16 15.19.46.png",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-panel-top-edge",
+                "y": 665
+              },
+              {
+                "label": "list-viewport-bottom-edge",
+                "y": 995
+              },
+              {
+                "label": "same-image-complete-card-height",
+                "value": 575
+              }
+            ],
+            "formula": "visibleFrame=intersection(fullFrame={y=665,h=575},viewport[y=0..995])={y=665,h=995-665=330}."
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/en/2026-09-16 15.19.46.png",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "row-1-panel-top-edge",
+            "y": 665
+          },
+          {
+            "label": "list-viewport-bottom-edge",
+            "y": 995,
+            "note": "The source raster switches from card pixels to the bottom edge/background at y=995; y>=995 is excluded."
+          }
+        ],
+        "formula": "viewport={x:0,y=0,w=1774,h=995}; row-1 visibleFrame=intersection(source-raster card panel,viewport)={y=665,h=995-665=330}."
+      }
+    },
+    {
+      "id": "en-2026-09-16-152004",
+      "source": "docs/demo_photo/char/en/2026-09-16 15.20.04.png",
+      "sourceImage": {
+        "w": 2232,
+        "h": 1224
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 2232,
+        "h": 1224
+      },
+      "truthSource": "Independent original-raster annotation: six-column card edges measured from source-pixel luminance/boundary evidence and manually reviewed on the unscaled screenshot; coordinates are not copied from production candidates.; corrected C2a provenance from independent source-raster panel-edge audit: Source crop luminance edges: row0 panel bottom y=424; row1 panel top y=491 and bottom y=1192; full h=701 reused by independent same-raster panel period. Old -186/610 and 583/610 were detector-like origins, not source panel edges.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": false
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第一列上緣在原圖外；底部洞悉、等級、名字與塑造 ROI 完整落在畫面內，但人物臉部區位於裁切線上方，故 characterArea=false。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2232,
+            "h": 1224
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 16,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 16,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 373,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 373,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 730,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 730,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1087,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 1087,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1444,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 1444,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1801,
+                "y": 0,
+                "w": 300,
+                "h": 424
+              },
+              "fullFrame": {
+                "x": 1801,
+                "y": -277,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 424
+              }
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列原圖六欄均可見完整徽章、人物區、洞悉 glyph、Lv. 文字、名字、塑造條與底緣描邊。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2232,
+            "h": 1224
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 16,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 16,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 373,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 373,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 730,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 730,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1087,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 1087,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1444,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 1444,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1801,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrame": {
+                "x": 1801,
+                "y": 491,
+                "w": 300,
+                "h": 701
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1192
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-IMG_3839",
+      "source": "docs/demo_photo/char/en/IMG_3839.png",
+      "sourceImage": {
+        "w": 2532,
+        "h": 1170
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 2532,
+        "h": 1097
+      },
+      "truthSource": "Independent original-raster annotation: six-column panel edges measured from source-pixel transitions; bottom residual visible intersection corrected to stop at the bottom-toolbar occlusion boundary y=1097.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第一列原圖六張卡的頂緣徽章、人物臉部、四個底部 overlay 與底緣描邊均完整可見。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2532,
+            "h": 1097
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 426,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 426,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 717,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 717,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1007,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 1007,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1297,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 1297,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1588,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 1588,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1878,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrame": {
+                "x": 1878,
+                "y": 153,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 153,
+                "bottom": 721
+              }
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列人物頭臉仍在原圖內，但下緣裁在 overlay 之前；洞悉、等級、名字與塑造 ROI 均未完整出現，底緣描邊不可見。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2532,
+            "h": 1097
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 426,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 426,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 717,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 717,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1007,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 1007,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1297,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 1297,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1588,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 1588,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1878,
+                "y": 776,
+                "w": 244,
+                "h": 321
+              },
+              "fullFrame": {
+                "x": 1878,
+                "y": 776,
+                "w": 244,
+                "h": 568
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 776
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/en/IMG_3839.png",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-panel-top-edge",
+                "y": 776
+              },
+              {
+                "label": "list-viewport-bottom-edge",
+                "y": 1097
+              },
+              {
+                "label": "same-image-complete-card-height",
+                "value": 568
+              }
+            ],
+            "formula": "visibleFrame=intersection(fullFrame={y=776,h=568},viewport[y=0..1097])={y=776,h=1097-776=321}."
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/en/IMG_3839.png",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "row-1-panel-top-edge",
+            "y": 776
+          },
+          {
+            "label": "list-viewport-bottom-edge",
+            "y": 1097,
+            "note": "The row-1 card raster is replaced by the bottom toolbar/background at this boundary."
+          }
+        ],
+        "formula": "viewport={x:0,y=0,w=2532,h=1097}; row-1 visibleFrame=intersection(source-raster card panel,viewport)={y=776,h=1097-776=321}."
+      }
+    },
+    {
+      "id": "jp-1999-2026-09-15-203852",
+      "source": "docs/demo_photo/char/jp/1999_2026_09_15_20_38_52.PNG",
+      "sourceImage": {
+        "w": 1920,
+        "h": 1200
+      },
+      "viewport": {
+        "x": 0,
+        "y": 185,
+        "w": 1920,
+        "h": 889
+      },
+      "truthSource": "Independent original-raster annotation: six-column panel edges measured directly from the source pixels. Both rows are viewport-clipped and no complete card is visible; full card geometry is therefore unresolved. Visible frames and semantic ROI rectangles remain explicit manual raster truth.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Source-raster measurement: row 0 is clipped at viewport y=185 but its six bottom panel edges are visible at y=635; all four core overlays and the character face semantic ROI are fully visible. No full card top is observable.",
+          "viewport": {
+            "x": 0,
+            "y": 185,
+            "w": 1920,
+            "h": 889
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 185,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 453,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 721,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 989,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1257,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1525,
+                "y": 185,
+                "w": 224,
+                "h": 450
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 635
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_38_52.PNG",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "viewport-top-edge",
+                "y": 185
+              },
+              {
+                "label": "row-0-bottom-panel-edge",
+                "y": 635
+              },
+              {
+                "label": "row-1-top-panel-edge",
+                "y": 685
+              },
+              {
+                "label": "viewport-bottom-edge",
+                "y": 1074
+              },
+              {
+                "label": "column-0-left-edge",
+                "x": 185
+              },
+              {
+                "label": "column-pitch",
+                "value": 268
+              },
+              {
+                "label": "card-width",
+                "value": 224
+              }
+            ],
+            "formula": "No full-height formula is asserted: fullFrame=null/unresolved. visibleFrame row0={x=185+268*col,y=185,w=224,h=635-185=450}; semantic ROI boxes use measured bottom y=635 and the listed source-raster WU formula."
+          },
+          "semanticRoiTruth": {
+            "insight": [
+              {
+                "x": 265.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              },
+              {
+                "x": 533.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              },
+              {
+                "x": 801.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              },
+              {
+                "x": 1069.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              },
+              {
+                "x": 1337.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              },
+              {
+                "x": 1605.64,
+                "y": 480.44,
+                "w": 60.480000000000004,
+                "h": 47.04
+              }
+            ],
+            "level": [
+              {
+                "x": 270.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              },
+              {
+                "x": 538.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              },
+              {
+                "x": 806.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              },
+              {
+                "x": 1074.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              },
+              {
+                "x": 1342.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              },
+              {
+                "x": 1610.344,
+                "y": 539.8,
+                "w": 56.896,
+                "h": 20.384
+              }
+            ],
+            "name": [
+              {
+                "x": 238.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              },
+              {
+                "x": 506.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              },
+              {
+                "x": 774.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              },
+              {
+                "x": 1042.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              },
+              {
+                "x": 1310.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              },
+              {
+                "x": 1578.76,
+                "y": 567.8,
+                "w": 120.96000000000001,
+                "h": 33.6
+              }
+            ],
+            "portray": [
+              {
+                "x": 208.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              },
+              {
+                "x": 476.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              },
+              {
+                "x": 744.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              },
+              {
+                "x": 1012.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              },
+              {
+                "x": 1280.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              },
+              {
+                "x": 1548.52,
+                "y": 621.112,
+                "w": 173.6,
+                "h": 7.6160000000000005
+              }
+            ],
+            "characterArea": [
+              {
+                "x": 211.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 479.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 747.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1015.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1283.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1551.88,
+                "y": 218.36,
+                "w": 170.24,
+                "h": 89.60000000000001
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          }
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Source-raster measurement: row 1 begins at panel edge y=685 and is clipped at viewport y=1074 before the bottom overlays; only the manually measured character face semantic ROI y=794.4..884.0 remains fully visible. Full card height is unresolved.",
+          "viewport": {
+            "x": 0,
+            "y": 185,
+            "w": 1920,
+            "h": 889
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 185,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 453,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 721,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 989,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1257,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1525,
+                "y": 685,
+                "w": 224,
+                "h": 389
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 685
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_38_52.PNG",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-top-panel-edge",
+                "y": 685
+              },
+              {
+                "label": "viewport-bottom-edge",
+                "y": 1074
+              },
+              {
+                "label": "row-gap",
+                "value": 50
+              },
+              {
+                "label": "column-0-left-edge",
+                "x": 185
+              },
+              {
+                "label": "column-pitch",
+                "value": 268
+              },
+              {
+                "label": "card-width",
+                "value": 224
+              }
+            ],
+            "formula": "No full-height formula is asserted: fullFrame=null/unresolved. visibleFrame row1={x=185+268*col,y=685,w=224,h=1074-685=389}; characterArea semantic boxes are independently measured in the visible face band y=794.4..884.0."
+          },
+          "semanticRoiTruth": {
+            "characterArea": [
+              {
+                "x": 211.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 479.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 747.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1015.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1283.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              },
+              {
+                "x": 1551.88,
+                "y": 794.4,
+                "w": 170.24,
+                "h": 89.60000000000001
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "characterArea": "manual-original-source-pixels"
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_38_52.PNG",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "viewport-top-edge",
+            "y": 185
+          },
+          {
+            "label": "viewport-bottom-edge",
+            "y": 1074
+          },
+          {
+            "label": "column-0-left-edge",
+            "x": 185
+          },
+          {
+            "label": "column-pitch",
+            "value": 268
+          },
+          {
+            "label": "card-width",
+            "value": 224
+          }
+        ],
+        "formula": "viewport={x:0,y=185,w=1920,h=1074-185=889}; x_col=185+268*col; w=224."
+      }
+    },
+    {
+      "id": "jp-1999-2026-09-15-203901",
+      "source": "docs/demo_photo/char/jp/1999_2026_09_15_20_39_01.PNG",
+      "sourceImage": {
+        "w": 1920,
+        "h": 1200
+      },
+      "viewport": {
+        "x": 0,
+        "y": 185,
+        "w": 1920,
+        "h": 889
+      },
+      "truthSource": "Independent original-raster annotation: six-column panel edges measured directly from the source pixels. Both rows are viewport-clipped and no complete card is visible; full card geometry is therefore unresolved. Visible frames and semantic ROI rectangles remain explicit manual raster truth.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Source-raster measurement: row 0 is clipped at viewport y=185 but its six bottom panel edges are visible at y=685; all four core overlays and the character face semantic ROI are fully visible. No full card top is observable.",
+          "viewport": {
+            "x": 0,
+            "y": 185,
+            "w": 1920,
+            "h": 889
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 185,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 453,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 721,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 989,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1257,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1525,
+                "y": 185,
+                "w": 226,
+                "h": 500
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 685
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_39_01.PNG",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "viewport-top-edge",
+                "y": 185
+              },
+              {
+                "label": "row-0-bottom-panel-edge",
+                "y": 685
+              },
+              {
+                "label": "row-1-top-panel-edge",
+                "y": 735
+              },
+              {
+                "label": "viewport-bottom-edge",
+                "y": 1074
+              },
+              {
+                "label": "column-0-left-edge",
+                "x": 185
+              },
+              {
+                "label": "column-pitch",
+                "value": 268
+              },
+              {
+                "label": "card-width",
+                "value": 226
+              }
+            ],
+            "formula": "No full-height formula is asserted: fullFrame=null/unresolved. visibleFrame row0={x=185+268*col,y=185,w=226,h=685-185=500}; semantic ROI boxes use measured bottom y=685 and the listed source-raster WU formula."
+          },
+          "semanticRoiTruth": {
+            "insight": [
+              {
+                "x": 266.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              },
+              {
+                "x": 534.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              },
+              {
+                "x": 802.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              },
+              {
+                "x": 1070.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              },
+              {
+                "x": 1338.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              },
+              {
+                "x": 1606.36,
+                "y": 529.06,
+                "w": 61.02,
+                "h": 47.46
+              }
+            ],
+            "level": [
+              {
+                "x": 271.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              },
+              {
+                "x": 539.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              },
+              {
+                "x": 807.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              },
+              {
+                "x": 1075.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              },
+              {
+                "x": 1343.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              },
+              {
+                "x": 1611.106,
+                "y": 588.95,
+                "w": 57.404,
+                "h": 20.566
+              }
+            ],
+            "name": [
+              {
+                "x": 239.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              },
+              {
+                "x": 507.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              },
+              {
+                "x": 775.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              },
+              {
+                "x": 1043.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              },
+              {
+                "x": 1311.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              },
+              {
+                "x": 1579.24,
+                "y": 617.2,
+                "w": 122.04,
+                "h": 33.9
+              }
+            ],
+            "portray": [
+              {
+                "x": 208.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              },
+              {
+                "x": 476.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              },
+              {
+                "x": 744.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              },
+              {
+                "x": 1012.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              },
+              {
+                "x": 1280.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              },
+              {
+                "x": 1548.73,
+                "y": 670.988,
+                "w": 175.15,
+                "h": 7.684
+              }
+            ],
+            "characterArea": [
+              {
+                "x": 212.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 480.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 748.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1016.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1284.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1552.12,
+                "y": 264.64000000000004,
+                "w": 171.76,
+                "h": 90.4
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          }
+        },
+        {
+          "row": 1,
+          "edgeState": "bottom-truncated",
+          "roiVisibility": {
+            "insight": false,
+            "level": false,
+            "name": false,
+            "portray": false,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "Source-raster measurement: row 1 begins at panel edge y=735 and is clipped at viewport y=1074 before the bottom overlays; only the manually measured character face semantic ROI y=841.6..932.0 remains fully visible. Full card height is unresolved.",
+          "viewport": {
+            "x": 0,
+            "y": 185,
+            "w": 1920,
+            "h": 889
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 185,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 453,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 721,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 989,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1257,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1525,
+                "y": 735,
+                "w": 226,
+                "h": 339
+              },
+              "fullFrame": null,
+              "fullFrameProvenance": "unresolved",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 735
+              }
+            }
+          ],
+          "geometryEvidence": {
+            "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_39_01.PNG",
+            "method": "manual-source-raster",
+            "measurements": [
+              {
+                "label": "row-1-top-panel-edge",
+                "y": 735
+              },
+              {
+                "label": "viewport-bottom-edge",
+                "y": 1074
+              },
+              {
+                "label": "row-gap",
+                "value": 50
+              },
+              {
+                "label": "column-0-left-edge",
+                "x": 185
+              },
+              {
+                "label": "column-pitch",
+                "value": 268
+              },
+              {
+                "label": "card-width",
+                "value": 226
+              }
+            ],
+            "formula": "No full-height formula is asserted: fullFrame=null/unresolved. visibleFrame row1={x=185+268*col,y=735,w=226,h=1074-735=339}; characterArea semantic boxes are independently measured in the visible face band y=841.6..932.0."
+          },
+          "semanticRoiTruth": {
+            "characterArea": [
+              {
+                "x": 212.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 480.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 748.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1016.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1284.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              },
+              {
+                "x": 1552.12,
+                "y": 841.6,
+                "w": 171.76,
+                "h": 90.4
+              }
+            ]
+          },
+          "semanticRoiProvenance": {
+            "characterArea": "manual-original-source-pixels"
+          }
+        }
+      ],
+      "viewportEvidence": {
+        "sourceRaster": "docs/demo_photo/char/jp/1999_2026_09_15_20_39_01.PNG",
+        "method": "manual-source-raster",
+        "measurements": [
+          {
+            "label": "viewport-top-edge",
+            "y": 185
+          },
+          {
+            "label": "viewport-bottom-edge",
+            "y": 1074
+          },
+          {
+            "label": "column-0-left-edge",
+            "x": 185
+          },
+          {
+            "label": "column-pitch",
+            "value": 268
+          },
+          {
+            "label": "card-width",
+            "value": 226
+          }
+        ],
+        "formula": "viewport={x:0,y=185,w=1920,h=1074-185=889}; x_col=185+268*col; w=226."
+      }
+    },
+    {
+      "id": "jp-IMG_8752",
+      "source": "docs/demo_photo/char/jp/IMG_8752.PNG",
+      "sourceImage": {
+        "w": 2556,
+        "h": 1179
+      },
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "w": 2556,
+        "h": 1179
+      },
+      "truthSource": "Independent original-raster annotation: six-column card edges measured from source-pixel luminance/boundary evidence and manually reviewed on the unscaled screenshot; coordinates are not copied from production candidates.; corrected C2a provenance from independent source-raster panel-edge audit: Source crop edges: row0 panel bottom y=436; complete row panel y=491..1064, h=573; old -141/577 and 486/577 were detector-like values.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": false
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第一列只有卡片下半部進入原圖；洞悉、等級、名字與塑造 ROI 在底部帶內完整可見，人物臉部區位於影像上緣外。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2556,
+            "h": 1179
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 432,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 432,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 725,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 725,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1017,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 1017,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1310,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 1310,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1602,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 1602,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1895,
+                "y": 0,
+                "w": 246,
+                "h": 436
+              },
+              "fullFrame": {
+                "x": 1895,
+                "y": -137,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 436
+              }
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列六欄均可見完整徽章、人物臉部、洞悉、Lv.／名字／塑造條及底緣描邊。",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "w": 2556,
+            "h": 1179
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 432,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 432,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 725,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 725,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 1017,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 1017,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 1310,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 1310,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1602,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 1602,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1895,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrame": {
+                "x": 1895,
+                "y": 491,
+                "w": 246,
+                "h": 573
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 491,
+                "bottom": 1064
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kr-IMG_2695",
+      "source": "docs/demo_photo/char/kr/IMG_2695.png",
+      "sourceImage": {
+        "w": 1600,
+        "h": 736
+      },
+      "viewport": {
+        "x": 0,
+        "y": 86,
+        "w": 1600,
+        "h": 585
+      },
+      "truthSource": "Independent original-raster annotation: six-column card edges measured from source-pixel luminance/boundary evidence and manually reviewed on the unscaled screenshot; coordinates are not copied from production candidates.",
+      "rows": [
+        {
+          "row": 0,
+          "edgeState": "top-truncated",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": false
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第一列卡框上緣在列表 viewport y=86 以上；下方洞悉／等級／名字／塑造 ROI 逐欄可見，人物臉部區在上緣外。",
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "w": 1600,
+            "h": 585
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 272,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 272,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 454,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 454,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 637,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 637,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 819,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 819,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1002,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 1002,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1185,
+                "y": 86,
+                "w": 154,
+                "h": 193
+              },
+              "fullFrame": {
+                "x": 1185,
+                "y": -79,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "derived",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "bottom": 279
+              }
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "edgeState": "complete",
+          "roiVisibility": {
+            "insight": true,
+            "level": true,
+            "name": true,
+            "portray": true,
+            "characterArea": true
+          },
+          "roiProvenance": {
+            "insight": "manual-original-source-pixels",
+            "level": "manual-original-source-pixels",
+            "name": "manual-original-source-pixels",
+            "portray": "manual-original-source-pixels",
+            "characterArea": "manual-original-source-pixels"
+          },
+          "roiEvidence": "第二列六欄完整顯示屬性徽章、人物區、洞悉、Lv.／名字／塑造條與底緣描邊。",
+          "viewport": {
+            "x": 0,
+            "y": 86,
+            "w": 1600,
+            "h": 585
+          },
+          "frames": [
+            {
+              "col": 0,
+              "visibleFrame": {
+                "x": 272,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 272,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            },
+            {
+              "col": 1,
+              "visibleFrame": {
+                "x": 454,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 454,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            },
+            {
+              "col": 2,
+              "visibleFrame": {
+                "x": 637,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 637,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            },
+            {
+              "col": 3,
+              "visibleFrame": {
+                "x": 819,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 819,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            },
+            {
+              "col": 4,
+              "visibleFrame": {
+                "x": 1002,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 1002,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            },
+            {
+              "col": 5,
+              "visibleFrame": {
+                "x": 1185,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrame": {
+                "x": 1185,
+                "y": 313,
+                "w": 154,
+                "h": 358
+              },
+              "fullFrameProvenance": "manual",
+              "visibleFrameProvenance": "manual",
+              "trustedEdges": {
+                "top": 313,
+                "bottom": 671
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roiVisibilityStates": {
+    "visibleTrue": "true: manual review confirms the semantic ROI is fully observable in the source raster",
+    "visibleFalse": "false: manual review confirms the semantic ROI is not observable in the source raster",
+    "unknown": "null: ROI was not independently annotated; unknown is not equivalent to invisible and cannot pass the ROI-safe completeness gate"
+  },
+  "annotationWave": {
+    "id": "09-C2a",
+    "scope": [
+      "en",
+      "jp",
+      "kr"
+    ],
+    "addedRows": 17,
+    "addedFrames": 102,
+    "coordinateTruthTotal": 168,
+    "roiUnknown": 0,
+    "roiUnverified": 0
+  }
+}
