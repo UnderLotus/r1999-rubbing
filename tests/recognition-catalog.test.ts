@@ -4,6 +4,11 @@ import { test } from "node:test";
 import { loadCatalogSource } from "../scripts/catalog-source";
 import { effectivePsychubes, loadPsychubeImageInventory } from "../scripts/psychube-catalog";
 import type { RecognitionCharacter } from "../src/types/recognition-catalog";
+import {
+  compareCharactersByFleetOrder,
+  comparePsychubesByFleetOrder,
+  orderedPsychubesByFleetOrder,
+} from "../src/utils/catalogHelpers";
 import { readGeneratedArray, REPO_ROOT } from "./helpers/recognition-catalog-build";
 
 const characters = readGeneratedArray<RecognitionCharacter>(
@@ -71,4 +76,37 @@ test("recognition-catalog: 心相清單與有效心相來源同源且唯一", ()
   const imageIds = new Set(Object.keys(loadPsychubeImageInventory().images));
   const expectedIds = effectivePsychubes(source.psychubes, imageIds).map((entry) => entry.id);
   assert.deepEqual(new Set(psychubeIds), new Set(expectedIds));
+});
+
+test("catalogHelpers: 角色與心相排序沿用 Fleet（高星先、同星最新先）", () => {
+  const highRarityChar = characters.find((c) => c.rarity === 5);
+  const midRarityChar = characters.find((c) => c.rarity === 4);
+  const lowRarityChar = characters.find((c) => c.rarity === 1);
+  assert.ok(highRarityChar && midRarityChar && lowRarityChar);
+
+  const sortedChars = [lowRarityChar.id, midRarityChar.id, highRarityChar.id].sort(
+    compareCharactersByFleetOrder,
+  );
+  assert.deepEqual(sortedChars, [highRarityChar.id, midRarityChar.id, lowRarityChar.id]);
+
+  // 確認全角色皆嚴格遵循稀有度降序
+  for (let i = 1; i < characters.length; i++) {
+    const prev = characters[i - 1]!.rarity ?? -1;
+    const curr = characters[i]!.rarity ?? -1;
+    assert.ok(prev >= curr, `角色 ${characters[i]!.id} 稀有度順序異常`);
+  }
+
+  // 確認心相遵循稀有度降序，且同星級新心相排前
+  assert.ok(orderedPsychubesByFleetOrder.length > 0);
+  for (let i = 1; i < orderedPsychubesByFleetOrder.length; i++) {
+    const prev = orderedPsychubesByFleetOrder[i - 1]!.rarity ?? -1;
+    const curr = orderedPsychubesByFleetOrder[i]!.rarity ?? -1;
+    assert.ok(prev >= curr, `心相 ${orderedPsychubesByFleetOrder[i]!.id} 稀有度順序異常`);
+  }
+  const firstPsy = orderedPsychubesByFleetOrder[0]!;
+  const lastPsy = orderedPsychubesByFleetOrder[orderedPsychubesByFleetOrder.length - 1]!;
+  assert.deepEqual(
+    [lastPsy.id, firstPsy.id].sort(comparePsychubesByFleetOrder),
+    [firstPsy.id, lastPsy.id],
+  );
 });

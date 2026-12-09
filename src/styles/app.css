@@ -320,11 +320,13 @@
 
 .char-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px 8px;
 }
 .char-tile {
   position: relative;
+  min-width: 0;
+  width: 100%;
   padding: 0;
   border: none;
   background: transparent;
@@ -340,66 +342,81 @@
   outline-offset: 2px;
 }
 
-/* Psychube grid — aligned with Fleet DESIGN.md (amp 1 hidden, amp 2-5 numeric badge at bottom-right) */
+/* Psychube grid — aligned with Fleet proportions (amp 1 hidden, amp 2-5 numeric badge at bottom-right) */
 .psy-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px 8px;
 }
 .psy-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 8px;
-  background: var(--surface-main);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
 .psy-card:hover {
   transform: translateY(-2px);
-  border-color: var(--border-primary);
+}
+.psy-card:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
 }
 .psy-card__icon-wrap {
   position: relative;
-  width: 84px;
-  height: 74px;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.42), transparent 62%),
+    var(--surface-muted);
+  box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .psy-card__icon {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  padding: 4px;
 }
 .psy-card__amp {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
+  right: 4px;
+  bottom: 4px;
+  min-width: 18px;
+  padding: 1px 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  background: var(--surface-dark);
+  line-height: 1.2;
+  background: var(--accent-gold);
   color: var(--ink-inverse);
   border-radius: 2px;
 }
 .psy-card__name {
+  display: block;
   width: 100%;
-  text-align: center;
-  font-size: 12px;
-  color: var(--ink-primary);
-  white-space: nowrap;
+  min-width: 0;
+  min-height: 16px;
   overflow: hidden;
+  color: var(--ink-secondary);
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-align: center;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Editor modal */
@@ -653,6 +670,22 @@
   .action-bar__exports {
     justify-content: flex-start;
   }
+  .results-section {
+    padding: 12px 8px;
+    gap: var(--space-2);
+  }
+  .char-grid,
+  .psy-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 5px;
+  }
+  .psy-card {
+    gap: 3px;
+  }
+  .psy-card__name {
+    min-height: 14px;
+    font-size: 9.5px;
+  }
   .modal-backdrop {
     align-items: flex-end;
     padding: 0;
@@ -660,6 +693,13 @@
   .modal-card {
     max-width: 100%;
     border-radius: var(--radius-control) var(--radius-control) 0 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .char-grid,
+  .psy-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

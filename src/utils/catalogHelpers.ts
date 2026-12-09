@@ -21,6 +21,35 @@ export const psychubeById = new Map<string, RecognitionPsychube>(
   recognitionPsychubes.map((p) => [p.id, p]),
 );
 
+const characterOrderIndex = new Map<string, number>(
+  recognitionCharacters.map((c, index) => [c.id, index]),
+);
+
+export const orderedPsychubesByFleetOrder: readonly RecognitionPsychube[] = recognitionPsychubes
+  .map((definition, index) => ({ definition, index }))
+  .sort(
+    (left, right) =>
+      (right.definition.rarity ?? -1) - (left.definition.rarity ?? -1) ||
+      right.index - left.index,
+  )
+  .map(({ definition }) => definition);
+
+const psychubeOrderIndex = new Map<string, number>(
+  orderedPsychubesByFleetOrder.map((p, index) => [p.id, index]),
+);
+
+export function compareCharactersByFleetOrder(aId: string, bId: string): number {
+  const aRank = characterOrderIndex.get(aId) ?? Number.MAX_SAFE_INTEGER;
+  const bRank = characterOrderIndex.get(bId) ?? Number.MAX_SAFE_INTEGER;
+  return aRank - bRank || aId.localeCompare(bId);
+}
+
+export function comparePsychubesByFleetOrder(aId: string, bId: string): number {
+  const aRank = psychubeOrderIndex.get(aId) ?? Number.MAX_SAFE_INTEGER;
+  const bRank = psychubeOrderIndex.get(bId) ?? Number.MAX_SAFE_INTEGER;
+  return aRank - bRank || aId.localeCompare(bId);
+}
+
 export function getCharacterName(id: string, lang: ScreenshotLanguage): string {
   const def = characterById.get(id);
   if (!def) return id;

@@ -37,6 +37,8 @@ import { assetSrc } from "./utils/assets";
 import {
   characterById,
   clampLevelForInsight,
+  compareCharactersByFleetOrder,
+  comparePsychubesByFleetOrder,
   getCharacterName,
   getPsychubeName,
   isCharacterVisible,
@@ -506,12 +508,18 @@ export default function App(): React.JSX.Element {
   }
 
   const visibleCharacters = useMemo(
-    () => characters.filter((c) => isCharacterVisible(c.id, showFutureSight)),
+    () =>
+      characters
+        .filter((c) => isCharacterVisible(c.id, showFutureSight))
+        .sort((a, b) => compareCharactersByFleetOrder(a.id, b.id)),
     [characters, showFutureSight],
   );
 
   const visiblePsychubes = useMemo(
-    () => psychubes.filter((p) => isPsychubeVisible(p.psychubeId, showFutureSight)),
+    () =>
+      psychubes
+        .filter((p) => isPsychubeVisible(p.psychubeId, showFutureSight))
+        .sort((a, b) => comparePsychubesByFleetOrder(a.psychubeId, b.psychubeId)),
     [psychubes, showFutureSight],
   );
 

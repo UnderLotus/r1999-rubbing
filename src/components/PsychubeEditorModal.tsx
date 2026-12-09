@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState } from "react";
-import { recognitionPsychubes } from "../data/recognition-psychube-details";
 import { getUiText } from "../i18n/ui";
 import type { ScreenshotLanguage } from "../recognition/languages";
 import type { RecognizedPsychubeItem } from "../recognition/recognizeBatch";
-import { getPsychubeName } from "../utils/catalogHelpers";
+import { getPsychubeName, orderedPsychubesByFleetOrder } from "../utils/catalogHelpers";
 import { useModalDialog } from "../utils/useModalDialog";
 import { AssetIcon } from "./AssetIcon";
 
@@ -35,7 +34,7 @@ export function PsychubeEditorModal({
 
   const availablePsychubes = useMemo(
     () =>
-      recognitionPsychubes.filter(
+      orderedPsychubesByFleetOrder.filter(
         (p) => showFutureSight || p.released !== false || p.id === item?.psychubeId,
       ),
     [showFutureSight, item?.psychubeId],
