@@ -1,6 +1,6 @@
 /**
  * 五國介面／顯示語系（zh-CN / zh-TW / en-US / ja-JP / ko-KR）。
- * 預設跟隨瀏覽器語系，未支援者 fallback 繁體中文。
+ * 預設跟隨瀏覽器語系，未支援者 fallback 英文（en-US，對齊 Fleet / Roster）。
  */
 
 export type ScreenshotLanguage = "zh-CN" | "zh-TW" | "en-US" | "ja-JP" | "ko-KR";
@@ -19,7 +19,7 @@ export const SCREENSHOT_LANGUAGES: readonly ScreenshotLanguageOption[] = [
   { code: "ko-KR", label: "KR" },
 ];
 
-export const FALLBACK_SCREENSHOT_LANGUAGE: ScreenshotLanguage = "zh-TW";
+export const FALLBACK_SCREENSHOT_LANGUAGE: ScreenshotLanguage = "en-US";
 
 const TRADITIONAL_CHINESE_TAGS = ["zh-tw", "zh-hk", "zh-mo", "zh-hant"];
 
@@ -29,7 +29,7 @@ function isTraditionalChinese(tag: string): boolean {
   );
 }
 
-/** 瀏覽器語系（navigator.language）→ 支援語系；未支援者回傳繁體中文。 */
+/** 瀏覽器語系（navigator.language）→ 支援語系；未支援者回傳英文（en-US）。 */
 export function detectScreenshotLanguage(
   browserLanguage: string,
 ): ScreenshotLanguage {
@@ -40,6 +40,5 @@ export function detectScreenshotLanguage(
   }
   if (tag === "ja" || tag.startsWith("ja-")) return "ja-JP";
   if (tag === "ko" || tag.startsWith("ko-")) return "ko-KR";
-  if (tag === "en" || tag.startsWith("en-")) return "en-US";
   return FALLBACK_SCREENSHOT_LANGUAGE;
 }

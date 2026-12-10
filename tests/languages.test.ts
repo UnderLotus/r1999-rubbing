@@ -19,7 +19,7 @@ test("languages: 涵蓋五國語系代碼與短標", () => {
   );
 });
 
-test("languages: 瀏覽器語系對應支援語系，未支援者 fallback 繁中", () => {
+test("languages: 瀏覽器語系對應支援語系，未支援者 fallback 英文", () => {
   assert.equal(detectScreenshotLanguage("zh-TW"), "zh-TW");
   assert.equal(detectScreenshotLanguage("zh-HK"), "zh-TW");
   assert.equal(detectScreenshotLanguage("zh-Hant-TW"), "zh-TW");
@@ -35,6 +35,6 @@ test("languages: 瀏覽器語系對應支援語系，未支援者 fallback 繁�
   assert.equal(detectScreenshotLanguage(""), FALLBACK_SCREENSHOT_LANGUAGE);
 });
 
-test("languages: 預設 fallback 為繁中", () => {
-  assert.equal(FALLBACK_SCREENSHOT_LANGUAGE, "zh-TW");
+test("languages: 預設 fallback 為英文", () => {
+  assert.equal(FALLBACK_SCREENSHOT_LANGUAGE, "en-US");
 });
