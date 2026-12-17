@@ -1458,25 +1458,34 @@ export const recognitionPsychubes: RecognitionPsychube[] = [
     "id": "1451",
     "names": {
       "zh-CN": "当下之喜",
-      "en-US": "Living in the Moment"
+      "zh-TW": "當下之喜",
+      "en-US": "Living in the Moment",
+      "ja-JP": "この瞬間の歓び",
+      "ko-KR": "지금의 기쁨"
     },
     "rarity": 4,
-    "released": false
+    "released": true
   },
   {
     "id": "1577",
     "names": {
       "zh-CN": "立于风暴脊",
-      "en-US": "Atop the Tempest"
+      "zh-TW": "立於風暴脊",
+      "en-US": "Atop the Tempest",
+      "ja-JP": "嵐のただ中に立って",
+      "ko-KR": "폭풍의 능선에 서서"
     },
     "rarity": 5,
-    "released": false
+    "released": true
   },
   {
     "id": "1578",
     "names": {
       "zh-CN": "宿命之向背",
-      "en-US": "To Choose Against Fate"
+      "zh-TW": "宿命之向背",
+      "en-US": "To Choose Against Fate",
+      "ja-JP": "定めに抗う選択",
+      "ko-KR": "숙명을 향한 배반"
     },
     "rarity": 5,
     "released": false
@@ -1485,10 +1494,13 @@ export const recognitionPsychubes: RecognitionPsychube[] = [
     "id": "1579",
     "names": {
       "zh-CN": "灵知当齐一",
-      "en-US": "Flows in All Things Alike"
+      "zh-TW": "靈知當齊一",
+      "en-US": "Flows in All Things Alike",
+      "ja-JP": "万物は均一に",
+      "ko-KR": "만물에 깃드는 영적 지식"
     },
     "rarity": 5,
-    "released": false
+    "released": true
   },
   {
     "id": "1452",
@@ -1515,6 +1527,42 @@ export const recognitionPsychubes: RecognitionPsychube[] = [
       "en-US": "An Edible Puzzle"
     },
     "rarity": 5,
+    "released": false
+  },
+  {
+    "id": "1453",
+    "names": {
+      "zh-CN": "夜以继夜",
+      "en-US": "Night After Night"
+    },
+    "rarity": 4,
+    "released": false
+  },
+  {
+    "id": "1582",
+    "names": {
+      "zh-CN": "食梦者之梦",
+      "en-US": "The Dream-Eater's Dream"
+    },
+    "rarity": 5,
+    "released": false
+  },
+  {
+    "id": "1583",
+    "names": {
+      "zh-CN": "柔软的誓言",
+      "en-US": "A Sapling's Resolve"
+    },
+    "rarity": 5,
+    "released": false
+  },
+  {
+    "id": "1454",
+    "names": {
+      "zh-CN": "拾级所至",
+      "en-US": "Where the Stairs Lead"
+    },
+    "rarity": 4,
     "released": false
   }
 ];

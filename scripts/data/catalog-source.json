@@ -2,9 +2,9 @@
   "schemaVersion": 3,
   "sourceHashes": {
     "cn/ArcanistMap.json": "96187b0945de61c8ee4cbc927e24d92a7c4c9e3fcab760f9f5c9d9d31e85b767",
-    "cn/character.json": "405d96fa6ad3e699f1d99059d4c1f61a3ebf014af756dbc23ca571f87ce58c79",
-    "cn/equip.json": "7e85721d62831cdb04dbe17fc37a6f8620769339a74b0fdbcb00e8f4f1ae6bf6",
-    "cn/skin.json": "0a3caced68836d9a7119e12897e33d3999b911da2522d54d0fb0fc698e66b7a9",
+    "cn/character.json": "6e5a56f21161346c7d38f0b9d2dcb1d977477db2c1ddcad3a081fca84bcefd89",
+    "cn/equip.json": "f26e2f64615739c0fa89aca0f3838785204ed3bf36a94195ba2dea6094b86051",
+    "cn/skin.json": "a4627bbd8d7ca594556b8e5e64f9943590b2786666c84f6417f9eda5064ad342",
     "name-fallbacks.json": "5d63aa6a83e5f39b5d231085054b94af0eb9a3c730726b74c365a1b037b58776",
     "localized-name-overrides.json": "06fc52fc089303784795827b656400b7db0e9ca362f0b5dc241d0ab2e137dc6f",
     "catalog-policy.json": "f90b6ab244b1e507afb0131eb9f89c1d13241b43de41d13d98f95558fc69ee82",
@@ -16,8 +16,8 @@
     "gl/language_jp.json": "a5ea381d1e41497baa1cdf584ce348a75be7d28d9067fb7252d07fc46df9b91a",
     "gl/language_kr.json": "9525b7e4928248378c8afde6ab4169023564fc021726e30467c4fce2fe73b0aa",
     "gl/language_en.json": "6b280e3f7740d972fce776c27c7c79a931966c9a3c8308ec9e7109f6986f3b97",
-    "uttu-supplement.json": "fed57c8e2531420b7dfaf2c25f2dfc4b5f23551101d474647e4894ed7b8cf803",
-    "uttu-names.json": "41c771c984a6f8eac0657fa306666983ef7f9fe38c35eda434ed143238d6ffdc"
+    "uttu-supplement.json": "f722682913a192ceffabc1ced91e564d06d64305e00f239c259f6aa02efd843b",
+    "uttu-names.json": "5cf0e02ae23b44d20539c67e0615229fa91ff797a341dce0464bf07ff3048bc2"
   },
   "characters": [
     {
@@ -3998,6 +3998,13 @@
           "name": "踏影歌",
           "nameEn": "Song of the Shadow Dancer",
           "glPresent": true
+        },
+        {
+          "id": "312505",
+          "type": "skin",
+          "name": "直到传奇成真",
+          "nameEn": "The Legend-to-Be",
+          "glPresent": false
         }
       ]
     },
@@ -4331,6 +4338,13 @@
           "type": "insight",
           "name": "灵与花之间",
           "nameEn": "Between Spirits and Blossoms"
+        },
+        {
+          "id": "314203",
+          "type": "skin",
+          "name": "曙光之前",
+          "nameEn": "Before Dawn's Break",
+          "glPresent": false
         }
       ]
     },
@@ -4358,6 +4372,13 @@
           "type": "insight",
           "name": "一个春日的记忆",
           "nameEn": "Memories of Spring"
+        },
+        {
+          "id": "313603",
+          "type": "skin",
+          "name": "以舞曲描摹",
+          "nameEn": "A Portrait in Polka",
+          "glPresent": false
         }
       ]
     },
@@ -4677,6 +4698,13 @@
           "type": "insight",
           "name": "与过往碰杯",
           "nameEn": "A Cheers to the Past"
+        },
+        {
+          "id": "315603",
+          "type": "skin",
+          "name": "以暮光传授",
+          "nameEn": "Beneath the Burning Glow",
+          "glPresent": false
         }
       ]
     },
@@ -4704,6 +4732,13 @@
           "type": "insight",
           "name": "涟漪的裙裾",
           "nameEn": "Ripples Yet to Bloom"
+        },
+        {
+          "id": "315703",
+          "type": "skin",
+          "name": "穿行于圣吉尔斯",
+          "nameEn": "Through St. Giles' Fair",
+          "glPresent": false
         }
       ]
     },
@@ -4713,7 +4748,9 @@
       "names": {
         "zh-CN": "狩勋女巫红弩箭",
         "zh-TW": "狩勛女巫紅弩箭",
-        "en-US": "Huntsworn Lilya"
+        "en-US": "Huntsworn Lilya",
+        "ja-JP": "狩勲ウィッチ リーリャ",
+        "ko-KR": "사냥 서약의 마녀 릴리아"
       },
       "rarity": 5,
       "maxInsight": 3,
@@ -4746,6 +4783,7 @@
         "zh-CN": "德雷克",
         "zh-TW": "德雷克",
         "en-US": "Drake",
+        "ja-JP": "ドレーク",
         "ko-KR": "드레이크"
       },
       "rarity": 5,
@@ -4866,6 +4904,84 @@
           "type": "insight",
           "name": "疯谜题",
           "nameEn": "Mad as a Riddle"
+        }
+      ]
+    },
+    {
+      "id": "3161",
+      "baseId": "3161",
+      "names": {
+        "zh-CN": "爱丝琳",
+        "zh-TW": "愛絲琳",
+        "en-US": "Aisling",
+        "ja-JP": "アシュリン",
+        "ko-KR": "애슐링"
+      },
+      "rarity": 5,
+      "maxInsight": 3,
+      "defaultVariant": "316101",
+      "glReleased": false,
+      "skins": [
+        {
+          "id": "316101",
+          "type": "default"
+        },
+        {
+          "id": "316102",
+          "type": "insight",
+          "name": "在不定的风里",
+          "nameEn": "In the Rising Winds"
+        }
+      ]
+    },
+    {
+      "id": "3162",
+      "baseId": "3162",
+      "names": {
+        "zh-CN": "诺格青枝",
+        "en-US": "Ògail"
+      },
+      "rarity": 5,
+      "maxInsight": 3,
+      "defaultVariant": "316201",
+      "glReleased": false,
+      "skins": [
+        {
+          "id": "316201",
+          "type": "default"
+        },
+        {
+          "id": "316202",
+          "type": "insight",
+          "name": "童年的呼吸",
+          "nameEn": "Her Sprouting Years"
+        }
+      ]
+    },
+    {
+      "id": "3167",
+      "baseId": "3167",
+      "names": {
+        "zh-CN": "波泽蒂",
+        "zh-TW": "波澤蒂",
+        "en-US": "Bozzetto",
+        "ja-JP": "ポツェッティ",
+        "ko-KR": "보제토"
+      },
+      "rarity": 4,
+      "maxInsight": 3,
+      "defaultVariant": "316701",
+      "glReleased": false,
+      "skins": [
+        {
+          "id": "316701",
+          "type": "default"
+        },
+        {
+          "id": "316702",
+          "type": "insight",
+          "name": "“可塑”",
+          "nameEn": "\"Plasticity\""
         }
       ]
     }
@@ -6327,7 +6443,10 @@
       "id": "1451",
       "names": {
         "zh-CN": "当下之喜",
-        "en-US": "Living in the Moment"
+        "zh-TW": "當下之喜",
+        "en-US": "Living in the Moment",
+        "ja-JP": "この瞬間の歓び",
+        "ko-KR": "지금의 기쁨"
       },
       "rarity": 4,
       "glPresent": false
@@ -6336,7 +6455,10 @@
       "id": "1577",
       "names": {
         "zh-CN": "立于风暴脊",
-        "en-US": "Atop the Tempest"
+        "zh-TW": "立於風暴脊",
+        "en-US": "Atop the Tempest",
+        "ja-JP": "嵐のただ中に立って",
+        "ko-KR": "폭풍의 능선에 서서"
       },
       "rarity": 5,
       "glPresent": false
@@ -6345,7 +6467,10 @@
       "id": "1578",
       "names": {
         "zh-CN": "宿命之向背",
-        "en-US": "To Choose Against Fate"
+        "zh-TW": "宿命之向背",
+        "en-US": "To Choose Against Fate",
+        "ja-JP": "定めに抗う選択",
+        "ko-KR": "숙명을 향한 배반"
       },
       "rarity": 5,
       "glPresent": false
@@ -6354,7 +6479,10 @@
       "id": "1579",
       "names": {
         "zh-CN": "灵知当齐一",
-        "en-US": "Flows in All Things Alike"
+        "zh-TW": "靈知當齊一",
+        "en-US": "Flows in All Things Alike",
+        "ja-JP": "万物は均一に",
+        "ko-KR": "만물에 깃드는 영적 지식"
       },
       "rarity": 5,
       "glPresent": false
@@ -6384,6 +6512,42 @@
         "en-US": "An Edible Puzzle"
       },
       "rarity": 5,
+      "glPresent": false
+    },
+    {
+      "id": "1453",
+      "names": {
+        "zh-CN": "夜以继夜",
+        "en-US": "Night After Night"
+      },
+      "rarity": 4,
+      "glPresent": false
+    },
+    {
+      "id": "1582",
+      "names": {
+        "zh-CN": "食梦者之梦",
+        "en-US": "The Dream-Eater's Dream"
+      },
+      "rarity": 5,
+      "glPresent": false
+    },
+    {
+      "id": "1583",
+      "names": {
+        "zh-CN": "柔软的誓言",
+        "en-US": "A Sapling's Resolve"
+      },
+      "rarity": 5,
+      "glPresent": false
+    },
+    {
+      "id": "1454",
+      "names": {
+        "zh-CN": "拾级所至",
+        "en-US": "Where the Stairs Lead"
+      },
+      "rarity": 4,
       "glPresent": false
     }
   ]

@@ -3,6 +3,78 @@ import type { RecognitionCharacter } from "../types/recognition-catalog";
 
 export const recognitionCharacters: RecognitionCharacter[] = [
   {
+    "id": "3161",
+    "rosterId": "316101",
+    "names": [
+      "爱丝琳",
+      "愛絲琳",
+      "Aisling",
+      "アシュリン",
+      "애슐링"
+    ],
+    "displayNames": {
+      "zh-CN": "爱丝琳",
+      "zh-TW": "愛絲琳",
+      "en-US": "Aisling",
+      "ja-JP": "アシュリン",
+      "ko-KR": "애슐링"
+    },
+    "released": false,
+    "rarity": 5,
+    "maxInsight": 3,
+    "defaultVariant": "316101",
+    "variants": [
+      "316101",
+      "316102"
+    ]
+  },
+  {
+    "id": "3162",
+    "rosterId": "316201",
+    "names": [
+      "诺格青枝",
+      "Ògail"
+    ],
+    "displayNames": {
+      "zh-CN": "诺格青枝",
+      "en-US": "Ògail"
+    },
+    "released": false,
+    "rarity": 5,
+    "maxInsight": 3,
+    "defaultVariant": "316201",
+    "variants": [
+      "316201",
+      "316202"
+    ]
+  },
+  {
+    "id": "3167",
+    "rosterId": "316701",
+    "names": [
+      "波泽蒂",
+      "波澤蒂",
+      "Bozzetto",
+      "ポツェッティ",
+      "보제토"
+    ],
+    "displayNames": {
+      "zh-CN": "波泽蒂",
+      "zh-TW": "波澤蒂",
+      "en-US": "Bozzetto",
+      "ja-JP": "ポツェッティ",
+      "ko-KR": "보제토"
+    },
+    "released": false,
+    "rarity": 4,
+    "maxInsight": 3,
+    "defaultVariant": "316701",
+    "variants": [
+      "316701",
+      "316702"
+    ]
+  },
+  {
     "id": "3160",
     "rosterId": "316001",
     "names": [
@@ -50,12 +122,14 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "names": [
       "德雷克",
       "Drake",
+      "ドレーク",
       "드레이크"
     ],
     "displayNames": {
       "zh-CN": "德雷克",
       "zh-TW": "德雷克",
       "en-US": "Drake",
+      "ja-JP": "ドレーク",
       "ko-KR": "드레이크"
     },
     "released": false,
@@ -90,7 +164,11 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "defaultVariant": "315701",
     "variants": [
       "315701",
-      "315702"
+      "315702",
+      "315703"
+    ],
+    "unreleasedVariants": [
+      "315703"
     ]
   },
   {
@@ -115,7 +193,11 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "defaultVariant": "315601",
     "variants": [
       "315601",
-      "315602"
+      "315602",
+      "315603"
+    ],
+    "unreleasedVariants": [
+      "315603"
     ]
   },
   {
@@ -124,23 +206,24 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "names": [
       "狩勋女巫红弩箭",
       "狩勛女巫紅弩箭",
-      "Huntsworn Lilya"
+      "Huntsworn Lilya",
+      "狩勲ウィッチ リーリャ",
+      "사냥 서약의 마녀 릴리아"
     ],
     "displayNames": {
       "zh-CN": "狩勋女巫红弩箭",
       "zh-TW": "狩勛女巫紅弩箭",
-      "en-US": "Huntsworn Lilya"
+      "en-US": "Huntsworn Lilya",
+      "ja-JP": "狩勲ウィッチ リーリャ",
+      "ko-KR": "사냥 서약의 마녀 릴리아"
     },
-    "released": false,
+    "released": true,
     "rarity": 5,
     "maxInsight": 3,
     "defaultVariant": "315501",
     "variants": [
       "315501",
       "315502",
-      "315503"
-    ],
-    "unreleasedVariants": [
       "315503"
     ]
   },
@@ -332,7 +415,11 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "defaultVariant": "314201",
     "variants": [
       "314201",
-      "314202"
+      "314202",
+      "314203"
+    ],
+    "unreleasedVariants": [
+      "314203"
     ]
   },
   {
@@ -498,9 +585,6 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "313401",
       "313402",
       "313403"
-    ],
-    "unreleasedVariants": [
-      "313403"
     ]
   },
   {
@@ -639,7 +723,11 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "variants": [
       "312501",
       "312502",
-      "312503"
+      "312503",
+      "312505"
+    ],
+    "unreleasedVariants": [
+      "312505"
     ]
   },
   {
@@ -775,9 +863,6 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "311702",
       "311703",
       "311704",
-      "311705"
-    ],
-    "unreleasedVariants": [
       "311705"
     ]
   },
@@ -1841,9 +1926,6 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "304803",
       "304804",
       "304805"
-    ],
-    "unreleasedVariants": [
-      "304805"
     ]
   },
   {
@@ -1953,9 +2035,6 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "302502",
       "302503",
       "302504",
-      "302507"
-    ],
-    "unreleasedVariants": [
       "302507"
     ]
   },
@@ -2302,9 +2381,6 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "variants": [
       "309101",
       "309102",
-      "309103"
-    ],
-    "unreleasedVariants": [
       "309103"
     ]
   },
@@ -2883,7 +2959,7 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "ja-JP": "グリンドゥル",
       "ko-KR": "글린두르"
     },
-    "released": false,
+    "released": true,
     "rarity": 3,
     "maxInsight": 2,
     "defaultVariant": "316301",
@@ -2967,7 +3043,11 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "defaultVariant": "313601",
     "variants": [
       "313601",
-      "313602"
+      "313602",
+      "313603"
+    ],
+    "unreleasedVariants": [
+      "313603"
     ]
   },
   {

@@ -9,6 +9,16 @@
       "baseId": 3156,
       "isReleased": true,
       "note": "User-confirmed released on Global"
+    },
+    {
+      "baseId": 3155,
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Huntsworn Lilya)"
+    },
+    {
+      "baseId": 3163,
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Glyndwr)"
     }
   ],
   "skins": [
@@ -56,6 +66,36 @@
       "variantId": "312104",
       "isReleased": true,
       "note": "User-confirmed released on Global"
+    },
+    {
+      "variantId": "315503",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Huntsworn Lilya)"
+    },
+    {
+      "variantId": "313403",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Beryl)"
+    },
+    {
+      "variantId": "311705",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Kiperina)"
+    },
+    {
+      "variantId": "304805",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Voyager)"
+    },
+    {
+      "variantId": "302507",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Regulus)"
+    },
+    {
+      "variantId": "309103",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Lorelei)"
     }
   ],
   "psychubes": [
@@ -78,6 +118,21 @@
       "id": "1575",
       "isReleased": true,
       "note": "User-confirmed released on Global with Hedone"
+    },
+    {
+      "id": "1579",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Flows in All Things Alike)"
+    },
+    {
+      "id": "1577",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Atop the Tempest)"
+    },
+    {
+      "id": "1451",
+      "isReleased": true,
+      "note": "User-confirmed released on Global 4.0 (Living in the Moment)"
     }
   ]
 }
