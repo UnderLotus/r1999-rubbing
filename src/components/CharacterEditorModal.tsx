@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import { recognitionCharacters } from "../data/recognition-catalog";
 import { getUiText } from "../i18n/ui";
 import type { InsightValue } from "../recognition/insightMatcher";
 import type { ScreenshotLanguage } from "../recognition/languages";
@@ -11,6 +10,7 @@ import {
   getCharacterName,
   getVisibleVariants,
   LEVEL_CAPS,
+  orderedCharactersByFleetOrder,
   resolveVisibleVariant,
 } from "../utils/catalogHelpers";
 import { useModalDialog } from "../utils/useModalDialog";
@@ -53,7 +53,7 @@ export function CharacterEditorModal({
 
   const availableChars = useMemo(
     () =>
-      recognitionCharacters.filter(
+      orderedCharactersByFleetOrder.filter(
         (c) => showFutureSight || c.released !== false || c.id === item?.id,
       ),
     [showFutureSight, item?.id],

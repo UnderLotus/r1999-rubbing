@@ -7,6 +7,7 @@ import type { RecognitionCharacter } from "../src/types/recognition-catalog";
 import {
   compareCharactersByFleetOrder,
   comparePsychubesByFleetOrder,
+  orderedCharactersByFleetOrder,
   orderedPsychubesByFleetOrder,
 } from "../src/utils/catalogHelpers";
 import { readGeneratedArray, REPO_ROOT } from "./helpers/recognition-catalog-build";
@@ -89,12 +90,21 @@ test("catalogHelpers: 角色與心相排序沿用 Fleet（高星先、同星最�
   );
   assert.deepEqual(sortedChars, [highRarityChar.id, midRarityChar.id, lowRarityChar.id]);
 
-  // 確認全角色皆嚴格遵循稀有度降序
-  for (let i = 1; i < characters.length; i++) {
-    const prev = characters[i - 1]!.rarity ?? -1;
-    const curr = characters[i]!.rarity ?? -1;
-    assert.ok(prev >= curr, `角色 ${characters[i]!.id} 稀有度順序異常`);
+  // 確認排序後的全部角色皆嚴格遵循稀有度降序，且同星級新角色（releaseOrder 靠前）排前
+  assert.equal(orderedCharactersByFleetOrder.length, characters.length);
+  for (let i = 1; i < orderedCharactersByFleetOrder.length; i++) {
+    const prev = orderedCharactersByFleetOrder[i - 1]!.rarity ?? -1;
+    const curr = orderedCharactersByFleetOrder[i]!.rarity ?? -1;
+    assert.ok(prev >= curr, `角色 ${orderedCharactersByFleetOrder[i]!.id} 稀有度順序異常`);
   }
+  const sameRarityChars = orderedCharactersByFleetOrder.filter((c) => c.rarity === 5);
+  assert.ok(sameRarityChars.length >= 2);
+  const firstSix = sameRarityChars[0]!;
+  const lastSix = sameRarityChars[sameRarityChars.length - 1]!;
+  assert.deepEqual(
+    [lastSix.id, firstSix.id].sort(compareCharactersByFleetOrder),
+    [firstSix.id, lastSix.id],
+  );
 
   // 確認心相遵循稀有度降序，且同星級新心相排前
   assert.ok(orderedPsychubesByFleetOrder.length > 0);

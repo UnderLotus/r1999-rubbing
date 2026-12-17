@@ -21,8 +21,17 @@ export const psychubeById = new Map<string, RecognitionPsychube>(
   recognitionPsychubes.map((p) => [p.id, p]),
 );
 
+export const orderedCharactersByFleetOrder: readonly RecognitionCharacter[] = recognitionCharacters
+  .map((definition, index) => ({ definition, index }))
+  .sort(
+    (left, right) =>
+      (right.definition.rarity ?? -1) - (left.definition.rarity ?? -1) ||
+      left.index - right.index,
+  )
+  .map(({ definition }) => definition);
+
 const characterOrderIndex = new Map<string, number>(
-  recognitionCharacters.map((c, index) => [c.id, index]),
+  orderedCharactersByFleetOrder.map((c, index) => [c.id, index]),
 );
 
 export const orderedPsychubesByFleetOrder: readonly RecognitionPsychube[] = recognitionPsychubes
