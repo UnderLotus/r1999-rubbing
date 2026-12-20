@@ -303,13 +303,11 @@
     },
     "1453": {
       "assetPath": "singlebg/equip_defaulticon/1453.png",
-      "sha256": "c4d9babccd0bec62544ce0cd89b9681f793d676efb98357936f33c858825e4ae",
-      "source": "https://assets.merui.net/equip_defaulticon/1453.webp"
+      "sha256": "3a4de0699c100373779fe632c154f1b8b47606dfceae936d9a947241ae1f4bff"
     },
     "1454": {
       "assetPath": "singlebg/equip_defaulticon/1454.png",
-      "sha256": "592978a0bf53334e255e05e58062a8ba04adbabc305ba0c1de8a6349aed55f7c",
-      "source": "https://assets.merui.net/equip_defaulticon/1454.webp"
+      "sha256": "22590a51914e618d8f46f01b8e8e123d31e2c07c68412af28a7236c705509f01"
     },
     "1501": {
       "assetPath": "singlebg/equip_defaulticon/1501.png",
@@ -617,13 +615,11 @@
     },
     "1582": {
       "assetPath": "singlebg/equip_defaulticon/1582.png",
-      "sha256": "772553c4169564ce2429d585e826f9671ede57efcf257d453660c8130275e206",
-      "source": "https://assets.merui.net/equip_defaulticon/1582.webp"
+      "sha256": "fd3829cb57908eee08d3828849507296bbe7fb308401ffbc66151b2494d18f4a"
     },
     "1583": {
       "assetPath": "singlebg/equip_defaulticon/1583.png",
-      "sha256": "2e15b703de5a8c603b60a57d1b5560b2d541a58cf86f24ac5d0d7b016e70f1df",
-      "source": "https://assets.merui.net/equip_defaulticon/1583.webp"
+      "sha256": "fb1bfb28b4faac4f1ce365bdeadfcf8cc35a96f71be307968a0462f09302fa89"
     },
     "4101": {
       "assetPath": "singlebg/equip_defaulticon/4101.png",

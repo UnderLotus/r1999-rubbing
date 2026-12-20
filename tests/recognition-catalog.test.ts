@@ -28,7 +28,7 @@ test("recognition-catalog: 每筆字典項欄位齊全且格式合法", () => {
     assert.equal(entry.defaultVariant, entry.rosterId, entry.id);
     assert.ok(entry.variants.includes(entry.defaultVariant), entry.id);
     assert.ok(entry.variants.length > 0, entry.id);
-    for (const variant of entry.variants) assert.match(variant, /^\d{6}$/, entry.id);
+    for (const variant of entry.variants) assert.match(variant, /^[1-9]\d*$/, entry.id);
     assert.equal(typeof entry.released, "boolean", entry.id);
     assert.ok(entry.rarity === null || typeof entry.rarity === "number", entry.id);
     assert.ok(entry.maxInsight === 2 || entry.maxInsight === 3, entry.id);

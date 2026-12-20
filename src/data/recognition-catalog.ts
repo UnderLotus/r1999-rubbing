@@ -205,14 +205,14 @@ export const recognitionCharacters: RecognitionCharacter[] = [
     "rosterId": "315501",
     "names": [
       "狩勋女巫红弩箭",
-      "狩勛女巫紅弩箭",
+      "狩勳女巫紅弩箭",
       "Huntsworn Lilya",
       "狩勲ウィッチ リーリャ",
       "사냥 서약의 마녀 릴리아"
     ],
     "displayNames": {
       "zh-CN": "狩勋女巫红弩箭",
-      "zh-TW": "狩勛女巫紅弩箭",
+      "zh-TW": "狩勳女巫紅弩箭",
       "en-US": "Huntsworn Lilya",
       "ja-JP": "狩勲ウィッチ リーリャ",
       "ko-KR": "사냥 서약의 마녀 릴리아"
@@ -1352,7 +1352,8 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "308801",
       "308802",
       "308803",
-      "308804"
+      "308804",
+      "30880001"
     ]
   },
   {
@@ -1703,7 +1704,8 @@ export const recognitionCharacters: RecognitionCharacter[] = [
       "306602",
       "306603",
       "306604",
-      "306605"
+      "306605",
+      "30660001"
     ]
   },
   {

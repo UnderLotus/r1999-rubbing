@@ -19,6 +19,11 @@
       "baseId": 3163,
       "isReleased": true,
       "note": "User-confirmed released on Global 4.0 (Glyndwr)"
+    },
+    {
+      "baseId": 3158,
+      "isReleased": false,
+      "note": "GL 4.0 second-half banner (Drake); not live yet"
     }
   ],
   "skins": [
@@ -133,6 +138,11 @@
       "id": "1451",
       "isReleased": true,
       "note": "User-confirmed released on Global 4.0 (Living in the Moment)"
+    },
+    {
+      "id": "1578",
+      "isReleased": false,
+      "note": "GL 4.0 second-half banner psychube (Drake); not live yet"
     }
   ]
 }

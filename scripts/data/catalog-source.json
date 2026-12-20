@@ -1,22 +1,22 @@
 {
   "schemaVersion": 3,
   "sourceHashes": {
-    "cn/ArcanistMap.json": "96187b0945de61c8ee4cbc927e24d92a7c4c9e3fcab760f9f5c9d9d31e85b767",
+    "cn/ArcanistMap.json": "1b4f0364f62b6928a6fd74776c5fb353412db8547ccce5225866c68d8e6cfd2b",
     "cn/character.json": "6e5a56f21161346c7d38f0b9d2dcb1d977477db2c1ddcad3a081fca84bcefd89",
     "cn/equip.json": "f26e2f64615739c0fa89aca0f3838785204ed3bf36a94195ba2dea6094b86051",
     "cn/skin.json": "a4627bbd8d7ca594556b8e5e64f9943590b2786666c84f6417f9eda5064ad342",
     "name-fallbacks.json": "5d63aa6a83e5f39b5d231085054b94af0eb9a3c730726b74c365a1b037b58776",
     "localized-name-overrides.json": "06fc52fc089303784795827b656400b7db0e9ca362f0b5dc241d0ab2e137dc6f",
     "catalog-policy.json": "f90b6ab244b1e507afb0131eb9f89c1d13241b43de41d13d98f95558fc69ee82",
-    "gl/character.json": "a96f939ac6c42f27a23ca1c02aaf9c7bdaf8fbd8003c4d5da1e4ca094d08cd32",
-    "gl/equip.json": "8c01b996307df6bc1f89599fcf3b7aeb525f521c33193a5752a4bb5351a8d16d",
-    "gl/skin.json": "35e0a1cbf5627393a0419e6e3430ae74840a32d9f6ed5aac56eb0b124cdb8210",
-    "gl/language_zh.json": "d00e2e2245e030a109d6a523ca27413e0cf3920b61e147ac719402c098c4c944",
-    "gl/language_tw.json": "cd35cea5b0a527ce2c9ba7c0967050a67fd7cd74964bbd43dc11680b66a92094",
-    "gl/language_jp.json": "a5ea381d1e41497baa1cdf584ce348a75be7d28d9067fb7252d07fc46df9b91a",
-    "gl/language_kr.json": "9525b7e4928248378c8afde6ab4169023564fc021726e30467c4fce2fe73b0aa",
-    "gl/language_en.json": "6b280e3f7740d972fce776c27c7c79a931966c9a3c8308ec9e7109f6986f3b97",
-    "uttu-supplement.json": "f722682913a192ceffabc1ced91e564d06d64305e00f239c259f6aa02efd843b",
+    "gl/character.json": "b369c017b86d7265ba19c89fa58553eca2036a1e9ab8c305132e12d651e64e6c",
+    "gl/equip.json": "c43224c2aebc548163b3ba2ee42fa29a7707a75f88dfead01c74a0c54cc87237",
+    "gl/skin.json": "6de11a73a128bb8cfbf9ad97d713690ae55e1cffb5d8ac88085ad65ff8a265e5",
+    "gl/language_zh.json": "64fd1acdcfc564d6672816b69901b5ab3bd15aa89f540b7811f34696f4d991da",
+    "gl/language_tw.json": "9ca2e1a52b93dd360dd020ff84388913e2a8619f7a2835a1f4ffeb15d108fbbb",
+    "gl/language_jp.json": "88db88793c87a135b9298f3eb46983229ba3d89aebad49f966c3445607e6a891",
+    "gl/language_kr.json": "074e2e22e3f8747ffd4238882f400fddb38bf7b2f6b1752176b36b32914682c9",
+    "gl/language_en.json": "3465dad9a5020c3d04decd00fed2f2e30f4e87ebafe1c6efec670d9498a57f27",
+    "uttu-supplement.json": "fed57c8e2531420b7dfaf2c25f2dfc4b5f23551101d474647e4894ed7b8cf803",
     "uttu-names.json": "5cf0e02ae23b44d20539c67e0615229fa91ff797a341dce0464bf07ff3048bc2"
   },
   "characters": [
@@ -746,7 +746,7 @@
           "type": "skin",
           "name": "最强音",
           "nameEn": "The Greatest Chord",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -1489,7 +1489,7 @@
           "type": "skin",
           "name": "当宇宙潮涌",
           "nameEn": "With the Surge of the Cosmic Tide",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -2199,7 +2199,7 @@
           "type": "skin",
           "name": "37的往日",
           "nameEn": "Portrait of the Past",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -2765,7 +2765,7 @@
           "type": "skin",
           "name": "塞梅尔维斯的往日",
           "nameEn": "Portrait of the Past",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -2847,7 +2847,7 @@
           "type": "skin",
           "name": "礁骨回响",
           "nameEn": "Song of the Skeletal Reefs",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -3637,7 +3637,7 @@
           "type": "skin",
           "name": "牧于晚星",
           "nameEn": "Star Shepherdess",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -4072,7 +4072,7 @@
           "type": "skin",
           "name": "释命运以弦音",
           "nameEn": "Plucking the Strings of Fate",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -4747,7 +4747,7 @@
       "baseId": "3155",
       "names": {
         "zh-CN": "狩勋女巫红弩箭",
-        "zh-TW": "狩勛女巫紅弩箭",
+        "zh-TW": "狩勳女巫紅弩箭",
         "en-US": "Huntsworn Lilya",
         "ja-JP": "狩勲ウィッチ リーリャ",
         "ko-KR": "사냥 서약의 마녀 릴리아"
@@ -4755,7 +4755,7 @@
       "rarity": 5,
       "maxInsight": 3,
       "defaultVariant": "315501",
-      "glReleased": false,
+      "glReleased": true,
       "skins": [
         {
           "id": "315501",
@@ -4772,7 +4772,7 @@
           "type": "skin",
           "name": "虹色冠冕",
           "nameEn": "Rainbow-Colored Crown",
-          "glPresent": false
+          "glPresent": true
         }
       ]
     },
@@ -4789,7 +4789,7 @@
       "rarity": 5,
       "maxInsight": 3,
       "defaultVariant": "315801",
-      "glReleased": false,
+      "glReleased": true,
       "skins": [
         {
           "id": "315801",
@@ -4816,7 +4816,7 @@
       "rarity": 3,
       "maxInsight": 2,
       "defaultVariant": "316301",
-      "glReleased": false,
+      "glReleased": true,
       "skins": [
         {
           "id": "316301",
@@ -4834,16 +4834,16 @@
       "id": "3999",
       "baseId": "3999",
       "names": {
-        "zh-CN": "APPLe",
-        "zh-TW": "APPLe",
-        "en-US": "APPLe",
-        "ja-JP": "APPLe",
-        "ko-KR": "APPLe"
+        "zh-CN": "残留影像",
+        "zh-TW": "殘留影像",
+        "en-US": "Residual Reflection",
+        "ja-JP": "残像の面影",
+        "ko-KR": "남겨진 영상"
       },
       "rarity": 3,
       "maxInsight": 2,
       "defaultVariant": "399901",
-      "glReleased": false,
+      "glReleased": true,
       "skins": [
         {
           "id": "399901",
@@ -6449,7 +6449,7 @@
         "ko-KR": "지금의 기쁨"
       },
       "rarity": 4,
-      "glPresent": false
+      "glPresent": true
     },
     {
       "id": "1577",
@@ -6461,7 +6461,7 @@
         "ko-KR": "폭풍의 능선에 서서"
       },
       "rarity": 5,
-      "glPresent": false
+      "glPresent": true
     },
     {
       "id": "1578",
@@ -6473,7 +6473,7 @@
         "ko-KR": "숙명을 향한 배반"
       },
       "rarity": 5,
-      "glPresent": false
+      "glPresent": true
     },
     {
       "id": "1579",
@@ -6485,7 +6485,7 @@
         "ko-KR": "만물에 깃드는 영적 지식"
       },
       "rarity": 5,
-      "glPresent": false
+      "glPresent": true
     },
     {
       "id": "1452",
