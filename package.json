@@ -2,6 +2,7 @@
   "name": "r1999-box-rubbing",
   "private": true,
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "dev": "vite",
