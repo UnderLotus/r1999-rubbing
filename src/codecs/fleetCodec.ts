@@ -9,7 +9,9 @@ import { recognitionPsychubeIds } from "../data/recognition-psychubes";
 import type { ConfirmedCharacter, ConfirmedPsychube } from "../recognition/contract";
 import type { RecognitionCharacter } from "../types/recognition-catalog";
 
-export const FLEET_BASE_URL = "https://underlotus.github.io/r1999-timekeeper-fleet/";
+import { FLEET_URL } from "../utils/site-links";
+
+export const FLEET_BASE_URL = FLEET_URL;
 
 const SHARE_VERSION = 6;
 const VERSION_BITS = 4;

@@ -14,6 +14,7 @@ import { CharacterEditorModal } from "./components/CharacterEditorModal";
 import { LangSwitcher } from "./components/LangSwitcher";
 import { PendingReviewPanel } from "./components/PendingReviewPanel";
 import { PsychubeEditorModal } from "./components/PsychubeEditorModal";
+import { RelatedTools } from "./components/RelatedTools";
 import { getUiText, type UiTextKey } from "./i18n/ui";
 import type { ConfirmedCharacter, ConfirmedPsychube } from "./recognition/contract";
 import {
@@ -46,9 +47,9 @@ import {
   isVariantVisible,
   resolveVisibleVariant,
 } from "./utils/catalogHelpers";
+import { SITE_URL } from "./utils/site-links";
 import { useModalDialog } from "./utils/useModalDialog";
 
-const SITE_URL = "https://underlotus.github.io";
 const KOFI_URL = "https://ko-fi.com/H2Y624M8O8";
 
 const ACCEPTED_IMAGE_TYPES =
@@ -962,6 +963,7 @@ export default function App(): React.JSX.Element {
       </main>
 
       <footer className="page-footer">
+        <RelatedTools lang={lang} current="rubbing" />
         <a
           className="repo-banner"
           href={SITE_URL}

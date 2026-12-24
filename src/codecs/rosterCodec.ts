@@ -7,7 +7,9 @@ import { recognitionCharacters } from "../data/recognition-catalog";
 import type { ConfirmedCharacter } from "../recognition/contract";
 import type { RecognitionCharacter } from "../types/recognition-catalog";
 
-export const ROSTER_BASE_URL = "https://underlotus.github.io/r1999-roster/";
+import { ROSTER_URL } from "../utils/site-links";
+
+export const ROSTER_BASE_URL = ROSTER_URL;
 
 const V2_VERSION = 2;
 const BASE_ID_BITS = 14;

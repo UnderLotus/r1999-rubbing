@@ -88,6 +88,11 @@ const tw = {
   noMatchPsychube: "沒有符合的心相",
   underLotusHome: "UnderLotus 主站",
   supportKoFi: "在 Ko-fi 支持作者",
+  relatedToolsLabel: "同系列工具",
+  toolRoster: "BOX 一覽",
+  toolFleet: "司辰編隊",
+  toolRubbing: "角色拓印",
+  currentSite: "目前頁面",
 } as const;
 
 export type UiTextKey = keyof typeof tw;
@@ -181,6 +186,11 @@ const cn: Dict = {
   noMatchPsychube: "没有符合的心相",
   underLotusHome: "UnderLotus 主页",
   supportKoFi: "在 Ko-fi 支持作者",
+  relatedToolsLabel: "同系列工具",
+  toolRoster: "BOX 一览",
+  toolFleet: "司辰编队",
+  toolRubbing: "角色拓印",
+  currentSite: "当前页面",
 };
 
 const en: Dict = {
@@ -272,6 +282,11 @@ const en: Dict = {
   noMatchPsychube: "No matching psychubes",
   underLotusHome: "UnderLotus home",
   supportKoFi: "Support the creator on Ko-fi",
+  relatedToolsLabel: "Related Tools",
+  toolRoster: "Box Roster",
+  toolFleet: "Timekeeper Fleet",
+  toolRubbing: "Box Rubbing",
+  currentSite: "Current page",
 };
 
 const ja: Dict = {
@@ -363,6 +378,11 @@ const ja: Dict = {
   noMatchPsychube: "該当する心相はありません",
   underLotusHome: "UnderLotus ホーム",
   supportKoFi: "Ko-fiで作者を支援",
+  relatedToolsLabel: "関連ツール",
+  toolRoster: "キャラBOX一覧",
+  toolFleet: "タイムキーパー編成",
+  toolRubbing: "キャラ拓本",
+  currentSite: "現在のページ",
 };
 
 const ko: Dict = {
@@ -454,6 +474,11 @@ const ko: Dict = {
   noMatchPsychube: "일치하는 의지가 없습니다",
   underLotusHome: "UnderLotus 홈",
   supportKoFi: "Ko-fi에서 제작자 후원",
+  relatedToolsLabel: "관련 도구",
+  toolRoster: "캐릭터 BOX",
+  toolFleet: "타임키퍼 편성",
+  toolRubbing: "캐릭터 탁본",
+  currentSite: "현재 페이지",
 };
 
 export const UI_DICTS: Record<ScreenshotLanguage, Dict> = {
